@@ -1,0 +1,121 @@
+/* Font import must precede the Tailwind import: Tailwind's is inlined,
+   and a stray @import after real rules is a CSS parse error. */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+/* ============================================================
+   Rendered rich-text content (Text block output + Tiptap input).
+   Shared by the editor canvas and the public site so what you
+   type is exactly what ships.
+   ============================================================ */
+.nb-rt :where(p) {
+  margin: 0 0 0.9em;
+}
+.nb-rt :where(p):last-child {
+  margin-bottom: 0;
+}
+.nb-rt :where(h2) {
+  font-size: 1.75em;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 1.2em 0 0.4em;
+}
+.nb-rt :where(h3) {
+  font-size: 1.35em;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 1.1em 0 0.4em;
+}
+.nb-rt :where(a) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.nb-rt :where(ul) {
+  list-style: disc;
+  padding-left: 1.4em;
+  margin: 0 0 0.9em;
+}
+.nb-rt :where(ol) {
+  list-style: decimal;
+  padding-left: 1.4em;
+  margin: 0 0 0.9em;
+}
+.nb-rt :where(li) {
+  margin: 0.2em 0;
+}
+.nb-rt :where(blockquote) {
+  border-left: 3px solid currentColor;
+  padding-left: 1em;
+  opacity: 0.85;
+  margin: 0 0 0.9em;
+}
+.nb-rt :where(strong) {
+  font-weight: 700;
+}
+.nb-rt :where(code) {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+  background: rgb(0 0 0 / 0.06);
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+}
+.nb-rt:focus,
+.nb-rt :focus {
+  outline: none;
+}
+
+/* Tiptap placeholder */
+.nb-rt p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* Editor chrome niceties */
+.nb-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.nb-scroll::-webkit-scrollbar-thumb {
+  background: rgb(0 0 0 / 0.18);
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.nb-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Empty canvas / empty column hint */
+.nb-empty-slot {
+  outline: 1px dashed rgb(0 0 0 / 0.18);
+  outline-offset: -4px;
+  border-radius: 6px;
+  min-height: 76px;
+}
+
+/* ---- Card hover variants (inline styles cannot express :hover) ---- */
+.nb-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.nb-card--lift:hover {
+  transform: translateY(-3px);
+}
+.nb-card--border:hover {
+  border-color: currentColor;
+}
+.nb-card--shadow:hover {
+  box-shadow: 0 14px 36px rgb(0 0 0 / 0.16);
+}

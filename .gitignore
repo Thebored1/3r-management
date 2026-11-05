@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+payload.db
+payload.db-journal
+.env
+
+# Editor uploads. Payload writes these at runtime; on a real site they are
+# content, not source, and a deploy target with an ephemeral filesystem needs
+# a storage adapter rather than the repository.
+public/uploads/*
+!public/uploads/.gitkeep
+
+# local sqlite dev databases
+*.db
+*.db-journal
