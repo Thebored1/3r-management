@@ -36,6 +36,7 @@ The view renders **only** from props; the mockup's content becomes the **default
 | A line of text | `kind: "string"` (`"text"` for a paragraph, `"html"` for rich text) |
 | A link | `kind: "url"` (scheme-checked; stays a text box) |
 | An image / video | add `media: "image"` / `"video"` and edit it with `MediaControl` (upload or library). `tests/unit/editor-media.test.ts` fails without the hint |
+| Alt text for an image | add a sibling string prop named `<key>Alt` (or `alt` beside a `src` image). The editor then shows an "Alt text" box right under the image, highlighted while empty, and fills it from the media library's alt when an image with alt text is picked (`altKeyFor`, `AltInput` in `src/editor/controls.tsx`). Leave it out only for decorative images such as section backgrounds |
 | Repeated items (cards, slides, nav) | `kind: "list"` + `itemFields`, edited with `ListControl` (a field with `kind: "image"` gets the picker) |
 | A variant | `kind: "enum"` + `options` |
 | On / off | `kind: "boolean"` |

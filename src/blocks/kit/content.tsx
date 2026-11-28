@@ -9,7 +9,7 @@ import { IconView, HeadingView, TextView, ButtonView, ImageView, type IconName }
 import { type BlockStyle } from "../style";
 import { defaultsFor, BLOCK_SCHEMA } from "../manifest";
 import { InlineText, RichText } from "@/editor/inline";
-import { Group, NumberSlider, Segmented, TextInput, ColorControl, StyleControls, MediaControl, Row as FieldRow } from "@/editor/controls";
+import { AltInput, Group, NumberSlider, Segmented, TextInput, ColorControl, StyleControls, MediaControl, Row as FieldRow } from "@/editor/controls";
 import { BlockShell, useBlockProps } from "./shell";
 import { BLOCK_LIST } from "../craft";
 
@@ -489,8 +489,15 @@ function ImageSettings() {
   return (
     <>
       <Group title="Image">
-        <MediaControl label="Image" value={props.src ?? ""} onChange={(v) => set({ src: v })} />
-        <TextInput label="Alt text" value={props.alt ?? ""} onChange={(v) => set({ alt: v })} />
+        <MediaControl
+          label="Image"
+          value={props.src ?? ""}
+          onChange={(v) => set({ src: v })}
+          onLibraryAlt={(alt) => {
+            if (!(props.alt ?? "").trim()) set({ alt });
+          }}
+        />
+        <AltInput value={props.alt ?? ""} onChange={(v) => set({ alt: v })} />
         <TextInput label="Caption" value={props.caption ?? ""} onChange={(v) => set({ caption: v })} />
         <NumberSlider label="Height" value={props.height ?? 0} max={900} step={10} onChange={(v) => set({ height: v })} />
         <Segmented

@@ -225,16 +225,43 @@ async function shrinkImage(file: File): Promise<File> {
   }
 }
 
-type LibraryItem = { url: string; type: "image" | "video"; label: string };
+/**
+ * The prop that holds an image's alt text: "src" -> "alt", any other key
+ * -> key + "Alt" ("image" -> "imageAlt"). Returns null when the block has no
+ * such prop (the image is decorative, e.g. a section background).
+ */
+export function altKeyFor(key: string, keys: string[]): string | null {
+  const k = key === "src" ? "alt" : `${key}Alt`;
+  return keys.includes(k) ? k : null;
+}
+
+/** The alt text box shown right under an image (2026-11-28). */
+export function AltInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  return (
+    <label className="mb-2 mt-1 block">
+      <span className="mb-0.5 block text-[11px] font-medium text-neutral-500">
+        Alt text <span className="font-normal text-neutral-400">(describe the photo for screen readers and search engines)</span>
+      </span>
+      <input
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="e.g. A candlelit table inside a dome at sunset"
+        className={`w-full rounded-md border px-2 py-1 text-[12px] outline-none focus:border-indigo-500 ${value.trim() ? "border-neutral-300" : "border-amber-400 bg-amber-50"}`}
+      />
+    </label>
+  );
+}
+
+type LibraryItem = { url: string; type: "image" | "video"; label: string; alt?: string };
 
 /** Uploaded media first (newest first), then the site's own files. */
 async function loadLibrary(accept: "image" | "video"): Promise<LibraryItem[]> {
   const items: LibraryItem[] = [];
   try {
     const res = await fetch("/api/media?limit=200&sort=-createdAt&depth=0", { credentials: "include" });
-    const data = (await res.json()) as { docs?: { url?: string; filename?: string; mimeType?: string }[] };
+    const data = (await res.json()) as { docs?: { url?: string; filename?: string; mimeType?: string; alt?: string }[] };
     for (const d of data.docs ?? []) {
-      if (d.url) items.push({ url: d.url, type: d.mimeType?.startsWith("video/") ? "video" : "image", label: d.filename ?? d.url });
+      if (d.url) items.push({ url: d.url, type: d.mimeType?.startsWith("video/") ? "video" : "image", label: d.filename ?? d.url, alt: d.alt || undefined });
     }
   } catch {
     /* the site's own files are still listed below */
@@ -244,7 +271,7 @@ async function loadLibrary(accept: "image" | "video"): Promise<LibraryItem[]> {
   return items.filter((m) => m.type === accept);
 }
 
-function MediaLibrary({ accept, current, onPick }: { accept: "image" | "video"; current: string; onPick: (url: string) => void }) {
+function MediaLibrary({ accept, current, onPick }: { accept: "image" | "video"; current: string; onPick: (url: string, alt?: string) => void }) {
   const [items, setItems] = useState<LibraryItem[] | null>(null);
   const [q, setQ] = useState("");
   useEffect(() => {
@@ -274,7 +301,7 @@ function MediaLibrary({ accept, current, onPick }: { accept: "image" | "video"; 
               key={m.url}
               type="button"
               title={m.label}
-              onClick={() => onPick(m.url)}
+              onClick={() => onPick(m.url, m.alt)}
               className={`aspect-square overflow-hidden rounded border bg-neutral-100 ${m.url === current ? "border-indigo-500 ring-2 ring-indigo-400" : "border-neutral-200 hover:border-indigo-400"}`}
             >
               {m.type === "video" ? (
@@ -301,11 +328,14 @@ export function MediaControl({
   value,
   onChange,
   accept = "image",
+  onLibraryAlt,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   accept?: "image" | "video";
+  /** Called with the library item's alt text when one with alt text is picked. */
+  onLibraryAlt?: (alt: string) => void;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -402,8 +432,9 @@ export function MediaControl({
         <MediaLibrary
           accept={accept}
           current={value}
-          onPick={(url) => {
+          onPick={(url, alt) => {
             onChange(url);
+            if (alt) onLibraryAlt?.(alt);
             setBrowsing(false);
           }}
         />
@@ -430,6 +461,8 @@ export function ListControl({
 }) {
   const items = Array.isArray(value) ? value : [];
   const keys = Object.keys(fields);
+  // Alt props are shown under their image instead of on their own.
+  const altFor = new Set(keys.filter((k) => fields[k].kind === "image").map((k) => altKeyFor(k, keys)).filter((k): k is string => Boolean(k)));
 
   const update = (i: number, key: string, v: string | boolean) => {
     const next = items.map((it, j) => (j === i ? { ...it, [key]: v } : it));
@@ -449,14 +482,21 @@ export function ListControl({
         {items.map((item, i) => (
           <div key={i} className="rounded-lg border border-neutral-200 p-2">
             {keys.map((key) =>
-              fields[key].kind === "image" || fields[key].kind === "video" ? (
+              altFor.has(key) ? null : fields[key].kind === "image" || fields[key].kind === "video" ? (
                 <div key={key} className="mb-1.5">
                   <MediaControl
                     label={fields[key].description ?? key}
                     value={String(item[key] ?? "")}
                     accept={fields[key].kind as "image" | "video"}
                     onChange={(v) => update(i, key, v)}
+                    onLibraryAlt={(alt) => {
+                      const ak = altKeyFor(key, keys);
+                      if (ak && !String(item[ak] ?? "").trim()) update(i, ak, alt);
+                    }}
                   />
+                  {fields[key].kind === "image" && altKeyFor(key, keys) ? (
+                    <AltInput value={String(item[altKeyFor(key, keys)!] ?? "")} onChange={(v) => update(i, altKeyFor(key, keys)!, v)} />
+                  ) : null}
                 </div>
               ) : fields[key].kind === "boolean" ? (
                 <label key={key} className="mb-1 flex items-center gap-2 text-[12px] text-neutral-600">
