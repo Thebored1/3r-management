@@ -7,6 +7,7 @@ import sharp from "sharp";
 import { seoPlugin } from "@payloadcms/plugin-seo";
 import { cloudStoragePlugin } from "@payloadcms/plugin-cloud-storage";
 import { supabaseMediaConfig, supabaseStorageAdapter } from "./lib/supabase-storage";
+import nodemailer from "nodemailer";
 import { nodemailerAdapter } from "@payloadcms/email-nodemailer";
 
 import { Users } from "./collections/Users";
@@ -78,7 +79,7 @@ function emailAdapter() {
     return nodemailerAdapter({
       defaultFromAddress,
       defaultFromName,
-      transportOptions: { jsonTransport: true },
+      transport: nodemailer.createTransport({ jsonTransport: true }),
     });
   }
 

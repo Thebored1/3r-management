@@ -8,11 +8,10 @@ const IGNORE = /^(wp-image-\d+|elementor-invisible|no-js|init|mfp-hide|menu-item
 const lines = ($, roots) => {
   const out = [];
   const walk = (n, d) => {
-    if (n.type === "text") { const t = n.data.replace(/\s+/g, " ").trim(); if (t) out.push(" ".repeat(d) + JSON.stringify(t)); return; }
+    if (n.type === "text") { const t = n.data.replace(/📍/g, "").replace(/\s+/g, " ").trim(); if (t) out.push(" ".repeat(d) + JSON.stringify(t)); return; }
     if (n.type !== "tag" || ["script", "noscript"].includes(n.tagName)) return;
     const $n = $(n);
-    if ($n.is(".elementskit-team-popup,.hidden-fields-container,.screen-reader-response,[name=company_website],.wpcf7-response-output,.wpcf7-spinner") || $n.children("[name=company_website]").length) return;
-    if (n.tagName === "b" || n.tagName === "strong") { /* kept */ }
+    if ($n.is(".elementskit-team-popup,.hidden-fields-container,.screen-reader-response,[name=company_website],.wpcf7-response-output,.wpcf7-spinner,img.r3-pin") || $n.children("[name=company_website]").length) return;
     const cls = ($n.attr("class") ?? "").split(/\s+/).filter((c) => c && !IGNORE.test(c)).map((c) => c.replace(/^elementor-element-([0-9a-f]{6,8})$/, "s-$1").replace(/^(s-[0-9a-f]{6,8})-\d+$/, "$1").replace(/^r3-ink-\d+$/, "")).filter((c) => c && !(/^s-[0-9a-f]{6,8}$/.test(c) && !styled.has(c)));
     const extra = n.tagName === "img" ? ` ${$n.attr("width")}x${$n.attr("height")} ${$n.attr("srcset") ? "srcset" : ""}` : n.tagName === "svg" ? ` ${$n.attr("viewbox") ?? $n.attr("viewBox")}` : "";
     out.push(`${" ".repeat(d)}${n.tagName}${[...new Set(cls)].sort().map((c) => "." + c).join("")}${extra}`);
