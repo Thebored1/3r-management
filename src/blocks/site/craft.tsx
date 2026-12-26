@@ -58,7 +58,12 @@ function FloatingToolbar({ target, label }: { target: RefObject<HTMLDivElement |
   return at && createPortal(<BlockToolbar label={label} className="fixed z-50" style={at} />, document.body);
 }
 
-const pretty = (key: string) => key.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+const LABELS: Record<string, string> = {
+  html: "Text", tag: "Heading level", titleTag: "Heading level", href: "Link", src: "Photo", photo: "Photo", bio: "Biography", styleId: "Design style",
+  classes: "Layout classes", anchor: "Link name", animation: "Entrance", boxed: "Width", items: "Items", submitLabel: "Button text",
+  bgImage: "Background photo", bgImageTablet: "Background on tablets", bgImageMobile: "Background on phones", duration: "Count-up time (ms)",
+};
+const pretty = (key: string) => LABELS[key] ?? key.replace(/([A-Z])/g, " $1").toLowerCase().replace(/^./, (c) => c.toUpperCase());
 const DESIGN = new Set(["styleId", "classes", "anchor", "animation"]);
 
 function Field({ name, spec, value, set, props, keys }: { name: string; spec: PropSpec; value: unknown; set: (patch: Props) => void; props: Props; keys: string[] }) {
