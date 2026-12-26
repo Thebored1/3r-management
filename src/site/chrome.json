@@ -1,0 +1,487 @@
+{
+ "header": [
+  {
+   "type": "RBox",
+   "props": {
+    "styleId": "s-3f8270a",
+    "classes": "elementor-hidden-mobile e-flex e-con-boxed e-con e-parent",
+    "boxed": true
+   },
+   "children": [
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-70036b3",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RPicture",
+       "props": {
+        "styleId": "s-24f7b7e",
+        "classes": "",
+        "src": "/site/2026-07/3R-Logo-White.png",
+        "alt": "3R Management Logo White",
+        "size": "large",
+        "href": "/"
+       }
+      }
+     ]
+    },
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-dac5162",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "NavMenu",
+       "props": {
+        "styleId": "s-6505cc5",
+        "classes": "elementor-widget__width-auto elementor-widget-tablet__width-auto",
+        "items": [
+         {
+          "label": "Core Solutions",
+          "href": "/solutions"
+         },
+         {
+          "label": "Case Studies",
+          "href": "/projects"
+         },
+         {
+          "label": "Digital Platform",
+          "href": "/digital-platform"
+         },
+         {
+          "label": "Urban Sanitation",
+          "href": "/urban-sanitation"
+         },
+         {
+          "label": "Company",
+          "href": "/about-us"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-13291e8",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RButton",
+       "props": {
+        "styleId": "s-199bb09",
+        "classes": "",
+        "text": "Get In Touch",
+        "href": "/contact-us",
+        "newTab": false,
+        "icon": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "RBox",
+   "props": {
+    "styleId": "s-541fbd5b",
+    "classes": "elementor-hidden-desktop elementor-hidden-tablet e-flex e-con-boxed e-con e-parent",
+    "boxed": true
+   },
+   "children": [
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-1ca708b5",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RPicture",
+       "props": {
+        "styleId": "s-0a0e3fa",
+        "classes": "",
+        "src": "/site/2026-07/3R-Logo-White.png",
+        "alt": "3R Management Logo White",
+        "size": "large",
+        "href": "/"
+       }
+      }
+     ]
+    },
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-5091d931",
+      "classes": "e-con-full elementor-hidden-tablet e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "OffCanvas",
+       "props": {
+        "styleId": "s-2b327654",
+        "classes": "elementor-widget__width-auto ekit-off-canvas-position-right",
+        "openIcon": "burger-menu",
+        "closeIcon": "times"
+       },
+       "children": [
+        {
+         "type": "RBox",
+         "props": {
+          "styleId": "s-ac1b823",
+          "classes": "e-flex e-con-boxed e-con e-parent",
+          "boxed": true
+         },
+         "children": [
+          {
+           "type": "PageList",
+           "props": {
+            "styleId": "s-916a2a6",
+            "classes": "",
+            "items": [
+             {
+              "label": "Core Solutions",
+              "href": "/solutions",
+              "key": "3fe8254"
+             },
+             {
+              "label": "Case Studies",
+              "href": "/projects",
+              "key": "8945ea8"
+             },
+             {
+              "label": "Digital Platform",
+              "href": "/digital-platform",
+              "key": "eeb985a"
+             },
+             {
+              "label": "Urban Sanitation",
+              "href": "/urban-sanitation",
+              "key": "c04edcb"
+             },
+             {
+              "label": "Company",
+              "href": "/about-us",
+              "key": "847c474"
+             }
+            ]
+           }
+          },
+          {
+           "type": "SocialLinks",
+           "props": {
+            "styleId": "s-5b79d61",
+            "classes": "",
+            "items": [
+             {
+              "label": "Facebook",
+              "href": "https://www.facebook.com/3Rmanagement/",
+              "cls": "facebook",
+              "key": "c967e86",
+              "icon": "facebook"
+             },
+             {
+              "label": "LinkedIn",
+              "href": "https://www.linkedin.com/company/3rmanagementprivatelimited/",
+              "cls": "linkedin",
+              "key": "d2f87fb",
+              "icon": "linkedin"
+             },
+             {
+              "label": "Insta",
+              "href": "https://www.instagram.com/3rmanagement.in/",
+              "cls": "1",
+              "key": "02f111b",
+              "icon": "instagram-1"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "RButton",
+       "props": {
+        "styleId": "s-353d40d",
+        "classes": "",
+        "text": "Get In Touch",
+        "href": "/contact-us",
+        "newTab": false,
+        "icon": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "footer": [
+  {
+   "type": "RBox",
+   "props": {
+    "styleId": "s-e4d7a9e",
+    "classes": "e-flex e-con-boxed e-con e-parent",
+    "boxed": true
+   },
+   "children": [
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-411add9",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RPictureCard",
+       "props": {
+        "styleId": "s-75782fa",
+        "classes": "elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-position-top",
+        "src": "/site/2026-07/3R-Logo-White.png",
+        "alt": "3R Management Logo White",
+        "href": "/",
+        "title": "",
+        "description": ""
+       }
+      },
+      {
+       "type": "RText",
+       "props": {
+        "styleId": "s-d3a5a8a",
+        "classes": "",
+        "html": "One of India’s most experienced integrated waste management companies — Delhi to Ladakh to Amritsar."
+       }
+      },
+      {
+       "type": "RText",
+       "props": {
+        "styleId": "s-50ea6f0",
+        "classes": "",
+        "html": "#5F Vandhna Building, 11 Tolstoy Road New Delhi – 110001"
+       }
+      },
+      {
+       "type": "RBullets",
+       "props": {
+        "styleId": "s-1b60bcb",
+        "classes": "elementor-icon-list--layout-traditional elementor-list-item-link-full_width",
+        "icon": "",
+        "items": [
+         {
+          "text": "connect@3rmanagement.in",
+          "href": "mailto:connect@3rmanagement.in"
+         },
+         {
+          "text": "+91 11 43029300",
+          "href": "tel:+911143029300"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-6c11511",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RTitle",
+       "props": {
+        "styleId": "s-f8285e6",
+        "classes": "",
+        "tag": "h6",
+        "html": "Solutions"
+       }
+      },
+      {
+       "type": "RBullets",
+       "props": {
+        "styleId": "s-8e0dcaf",
+        "classes": "elementor-icon-list--layout-traditional elementor-list-item-link-full_width",
+        "icon": "",
+        "items": [
+         {
+          "text": "Integrated SWM",
+          "href": "/integrated-waste-management-solutions"
+         },
+         {
+          "text": "Collection & Transport",
+          "href": "/waste-collection-and-transportation-solutions"
+         },
+         {
+          "text": "Bio-CNG / CBG",
+          "href": "/bio-cng-plant-solutions-in-india"
+         },
+         {
+          "text": "Composting & MRFs",
+          "href": "/material-recovery-facility-solutions"
+         },
+         {
+          "text": "Scientific Landfills",
+          "href": "/scientific-landfill-management"
+         },
+         {
+          "text": "Sanitation — Loop",
+          "href": "/solutions"
+         },
+         {
+          "text": "Wastewater",
+          "href": "/waste-collection-and-transportation-solutions"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-b57c1e4",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RTitle",
+       "props": {
+        "styleId": "s-80dc49b",
+        "classes": "",
+        "tag": "h6",
+        "html": "Projects"
+       }
+      },
+      {
+       "type": "RBullets",
+       "props": {
+        "styleId": "s-a74b769",
+        "classes": "elementor-icon-list--layout-traditional elementor-list-item-link-full_width",
+        "icon": "",
+        "items": [
+         {
+          "text": "Silvassa (2019 – Ongoing)",
+          "href": "/projects#silvassa"
+         },
+         {
+          "text": "Amritsar (2023 – Ongoing)",
+          "href": "/projects#amritsar"
+         },
+         {
+          "text": "Leh, Ladakh (2021)",
+          "href": "/projects#leh"
+         },
+         {
+          "text": "Kargil (2022)",
+          "href": "/projects#kargil"
+         },
+         {
+          "text": "Delhi — NDMC, CPWD",
+          "href": "/projects#delhindmc"
+         },
+         {
+          "text": "President Estate",
+          "href": "/projects#presidentestate"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-918a689",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RTitle",
+       "props": {
+        "styleId": "s-5574737",
+        "classes": "",
+        "tag": "h6",
+        "html": "Company"
+       }
+      },
+      {
+       "type": "RBullets",
+       "props": {
+        "styleId": "s-31d3fa5",
+        "classes": "elementor-icon-list--layout-traditional elementor-list-item-link-full_width",
+        "icon": "",
+        "items": [
+         {
+          "text": "About 3R",
+          "href": "/about-us"
+         },
+         {
+          "text": "Ecosmartly Platform",
+          "href": "/digital-platform"
+         },
+         {
+          "text": "Contact",
+          "href": "/contact-us"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "RBox",
+   "props": {
+    "styleId": "s-aeefb34",
+    "classes": "e-flex e-con-boxed e-con e-parent",
+    "boxed": true
+   },
+   "children": [
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-0dc65f0",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RText",
+       "props": {
+        "styleId": "s-b9d5c66",
+        "classes": "",
+        "html": "<p>©2026 <b><a href=\"/\">3R Management Ltd.</a></b> All rights reserved.</p>"
+       }
+      },
+      {
+       "type": "RText",
+       "props": {
+        "styleId": "s-64865c1",
+        "classes": "",
+        "html": "Integrated Waste Management · India"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

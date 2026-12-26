@@ -67,7 +67,7 @@ function makeId(taken: Record<string, unknown>): string {
 
 const ALLOWED_TAGS = new Set([
   "p", "br", "strong", "b", "em", "i", "u", "s", "code", "a",
-  "ul", "ol", "li", "h2", "h3", "blockquote", "span",
+  "ul", "ol", "li", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "span",
 ]);
 
 const NAMED_ENTITIES: Record<string, string> = {

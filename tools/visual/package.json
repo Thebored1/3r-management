@@ -1,1 +1,1 @@
-{"name":"visual-compare","private":true,"type":"module","dependencies":{"pixelmatch":"^8.0.0","playwright-core":"^1.66.1","pngjs":"^7.0.0"}}
+{"name":"visual-compare","private":true,"type":"module","dependencies":{"cheerio":"^1.2.0","pixelmatch":"^8.0.0","playwright-core":"^1.66.1","pngjs":"^7.0.0","postcss":"^8.5.35","postcss-selector-parser":"^7.2.1"}}

@@ -1,10 +1,12 @@
-/* Font import must precede the Tailwind import: Tailwind's is inlined,
-   and a stray @import after real rules is a CSS parse error. */
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
-@import "tailwindcss";
+/* Tailwind without its reset: the site's design (src/site/site.css) brings its
+   own, and Tailwind's would change its spacing, borders and images. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "../site/site.css";
+@import "../site/overrides.css";
 
 @theme inline {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html,

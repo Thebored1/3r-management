@@ -348,7 +348,7 @@ export function faqsFromNodes(content: string): FaqEntry[] {
 
   const out: FaqEntry[] = [];
   for (const node of Object.values(nodes ?? {})) {
-    if (node?.type?.resolvedName !== "Faq") continue;
+    if (!["Faq", "RAccordion"].includes(node?.type?.resolvedName ?? "")) continue;
     const items = node.props?.items;
     if (!Array.isArray(items)) continue;
 

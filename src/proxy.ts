@@ -51,6 +51,8 @@ export function proxy(request: NextRequest) {
     join("img-src 'self' blob: data:", [...(supabaseHostname() ? [`https://${supabaseHostname()}`] : []), ...a.img]),
     "font-src 'self'",
     join("connect-src 'self'" + (isDev ? " ws: wss:" : ""), a.connect),
+    // The Map block embeds Google Maps.
+    "frame-src 'self' https://maps.google.com https://www.google.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

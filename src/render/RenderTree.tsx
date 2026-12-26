@@ -6,6 +6,7 @@ import {
 
   SpacerView, DividerView,
 } from "@/blocks/views";
+import { SITE_VIEWS } from "@/blocks/site/views";
 
 // ============================================================
 // Server-side renderer for saved editor JSON.
@@ -27,6 +28,7 @@ type SerializedNodes = Record<string, SerializedNode>;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const VIEWS: Record<string, (p: any) => ReactNode> = {
+  ...SITE_VIEWS,
   Section: SectionView,
   Card: CardView,
   Icon: IconView,

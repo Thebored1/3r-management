@@ -1,4 +1,5 @@
 import { defaultStyle } from "./style";
+import { SITE_SCHEMA } from "./site/schema";
 
 // ============================================================
 // The block manifest — the single source of truth for what a
@@ -64,6 +65,9 @@ const styleProp: PropSpec = {
 };
 
 export const BLOCK_SCHEMA: Record<string, BlockSpec> = {
+  // The 3R Management design blocks (./site).
+  ...SITE_SCHEMA,
+
   Section: {
     name: "Section",
     description:

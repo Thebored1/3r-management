@@ -30,9 +30,12 @@ export { Icon, Heading, Text, Button, ImageBlock } from "./kit/content";
 export { Spacer, Divider, Faq, Form, LinkList } from "./kit/elements";
 export { ProductGrid, CartSummary, CheckoutForm, ProductDetail, AddToCart } from "./kit/commerce";
 
+import { siteResolver, siteBlockList } from "./site/craft";
+
 /* ---------------- registry ---------------- */
 
 export const resolver = {
+  ...siteResolver,
   Row,
   Icon,
   Card,
@@ -65,6 +68,7 @@ export interface BlockDef {
 }
 
 export const BLOCK_LIST: BlockDef[] = [
+  ...siteBlockList,
   { name: "Heading", icon: <Heading1 size={15} />, make: () => <Heading /> },
   { name: "Text", icon: <Type size={15} />, make: () => <Text /> },
   { name: "Image", icon: <ImageIcon size={15} />, make: () => <ImageBlock /> },

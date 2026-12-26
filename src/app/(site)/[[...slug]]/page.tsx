@@ -8,7 +8,6 @@ import { SITE_INDEXABLE } from "@/lib/indexable";
 import { buildGraph, faqsFromNodes } from "@/lib/structured-data";
 import { headers, draftMode } from "next/headers";
 import { RenderTree } from "@/render/RenderTree";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const dynamic = "force-dynamic";
 
@@ -136,26 +135,7 @@ export default async function SitePage({ params }: Props) {
           </Link>
         </div>
       )}
-      {/*
-        Visible breadcrumb trail — crawlable ancestor links, driven by the same
-        breadcrumbTrail() as the BreadcrumbList JSON-LD above. Renders nothing on
-        the home page. Move or remove this one line to change placement.
-      */}
-      <Breadcrumbs slug={page.slug} pageTitle={page.title} knownSlugs={knownSlugs} />
       <RenderTree data={page.content} />
-      {/*
-        Payload's own edit screen, where the canvas is mounted as the layout
-        field — there is no separate /editor route, and linking to one put a
-        404 on every published page. nofollow because a crawler following it
-        gets a login screen.
-      */}
-      <Link
-        href={`/admin/collections/pages/${page.id}`}
-        rel="nofollow"
-        className="fixed bottom-5 right-5 z-50 rounded-full bg-neutral-900/90 px-4 py-2.5 text-[13px] font-semibold text-white shadow-lg backdrop-blur hover:bg-neutral-900"
-      >
-        Edit page
-      </Link>
     </>
   );
 }

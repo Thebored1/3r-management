@@ -9,6 +9,9 @@
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
+/* The site's design. Every rule is scoped to .r3-site, which only the canvas has. */
+@import "../site/site.css";
+@import "../site/overrides.css";
 
 /* Rendered rich text inside the canvas (mirrors globals.css). */
 .nb-rt :where(p) {

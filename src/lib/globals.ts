@@ -180,6 +180,7 @@ export const DEFAULT_GLOBALS: Globals = {
     textColor: "#525252",
     columns: [],
     social: [],
-    text: `© ${new Date().getFullYear()} nextblocks`,
+    // Empty: the design's own small print (src/site/chrome.json) is shown.
+    text: "",
   },
 };

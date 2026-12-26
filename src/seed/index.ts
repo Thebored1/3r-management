@@ -1,5 +1,5 @@
 import type { Payload } from "payload";
-import { EXAMPLE_GLOBALS, EXAMPLE_PAGES } from "./example";
+import { SITE_GLOBALS, SITE_PAGES } from "./site";
 
 // ============================================================
 // Site content as code: the pages and Site Settings a fresh database starts
@@ -14,7 +14,7 @@ import { EXAMPLE_GLOBALS, EXAMPLE_PAGES } from "./example";
 // from supabase/setup.sql, deploy, and the first start fills it. It never
 // touches a database that already has a page, so it cannot overwrite edits.
 //
-// A site built on nextblocks swaps EXAMPLE_* for its own pages here.
+// A site built on nextblocks puts its own pages here (./site).
 // ============================================================
 
 export type SeedPage = {
@@ -23,10 +23,12 @@ export type SeedPage = {
   /** A plain block tree (see GET /api/blocks). */
   layout: unknown;
   description?: string;
+  /** Browser-tab title, when it is not "<title> — <site name>". */
+  metaTitle?: string;
   noindex?: boolean;
 };
 
-export const SEED = { globals: EXAMPLE_GLOBALS as Record<string, unknown>, pages: EXAMPLE_PAGES };
+export const SEED = { globals: SITE_GLOBALS as Record<string, unknown>, pages: SITE_PAGES };
 
 /** Upserts every seed page (matched on slug) and the Site Settings. */
 export async function seedContent(payload: Payload, log: (msg: string) => void = console.log, only: string[] = []) {
@@ -44,7 +46,7 @@ export async function seedContent(payload: Payload, log: (msg: string) => void =
       slug: p.slug,
       _status: "published",
       layout: p.layout,
-      meta: { description: p.description, ...(p.noindex ? { noindex: true } : {}) },
+      meta: { ...(p.metaTitle ? { title: p.metaTitle } : {}), description: p.description, ...(p.noindex ? { noindex: true } : {}) },
     } as never;
     if (docs[0]) await payload.update({ collection: "pages", id: docs[0].id, data });
     else await payload.create({ collection: "pages", data });

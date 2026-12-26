@@ -202,7 +202,7 @@ function CanvasBody({ initial }: { initial?: string }) {
             if (e.target === e.currentTarget) actions.selectNode();
           }}
         >
-          <div className="mx-auto bg-white shadow-sm ring-1 ring-black/5">
+          <div className="r3-site elementor-default elementor-kit-6 mx-auto bg-white shadow-sm ring-1 ring-black/5">
             <Frame data={initial}>
               <Element is={Section} canvas>
                 <Heading text="A new page" level={1} size={52} />
