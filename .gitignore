@@ -17,3 +17,5 @@ public/uploads/*
 # local sqlite dev databases
 *.db
 *.db-journal
+
+.vercel

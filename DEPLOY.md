@@ -5,7 +5,7 @@ Nothing here needs a terminal.
 
 ## 1. Supabase
 
-1. Create a new project. Mumbai (`ap-south-1`) is closest to your visitors.
+1. Create a new project. The live one is in Singapore (`ap-southeast-1`), and `vercel.json` runs the site beside it.
 2. Open **SQL Editor → New query**, paste all of `supabase/setup.sql`, and press **Run**. It creates
    every table, locks them down, and adds the `media` storage bucket. Run it once.
 3. Collect these values:
@@ -43,7 +43,9 @@ The first visit fills the empty database with all 15 pages, so it can take a few
 
 ## 4. Straight after the first deploy
 
-1. Open `/admin` and **create the first user immediately**. Until one exists, anyone can.
+1. On the computer with this project, run `npm run create-admin` and type your email and a password.
+   It writes straight to the live database (`TPOOL` in `.env`). Nobody can sign up through the
+   website. Further users are added in `/admin → Users`.
 2. Send yourself a test enquiry from the Contact page. It should arrive by email and appear in the
    admin under **Submissions**.
 

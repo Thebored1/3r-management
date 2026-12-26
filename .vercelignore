@@ -1,0 +1,6 @@
+tools
+docs
+tests
+payload.db*
+.env*
+.claude

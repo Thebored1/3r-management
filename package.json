@@ -29,7 +29,8 @@
     "generate:importmap": "payload generate:importmap",
     "// turbo": "Retest-only, and expected to fail: under Turbopack the server action in (payload)/layout.tsx is never registered, so a newly added block renders as an empty skeleton. Kept so a future Next release can be checked - see 'Why this starter does not use Turbopack' in the README. Do not develop or deploy with these.",
     "dev:turbo": "next dev",
-    "build:turbo": "next build"
+    "build:turbo": "next build",
+    "create-admin": "node --env-file=.env scripts/create-admin.mjs"
   },
   "dependencies": {
     "@craftjs/core": "^0.2.12",

@@ -1,4 +1,4 @@
-import type { Access, CollectionConfig } from "payload";
+import { APIError, type Access, type CollectionConfig } from "payload";
 
 // ============================================================
 // Editors.
@@ -76,7 +76,15 @@ export const Users: CollectionConfig = {
         // exists to assign the role. Payload closes that endpoint as soon as
         // one user exists, so this runs exactly once.
         const { totalDocs } = await req.payload.count({ collection: "users" });
-        if (totalDocs === 0) return { ...data, role: "admin" };
+        if (totalDocs === 0) {
+          // On a live site that open endpoint would let any visitor claim the
+          // admin before its owner does. The first account is made with
+          // `npm run create-admin`, which goes through the local API.
+          if (process.env.NODE_ENV === "production" && req.payloadAPI !== "local") {
+            throw new APIError("Create the first admin with: npm run create-admin", 403, undefined, true);
+          }
+          return { ...data, role: "admin" };
+        }
 
         return data;
       },
