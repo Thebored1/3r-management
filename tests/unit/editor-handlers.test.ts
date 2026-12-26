@@ -33,6 +33,29 @@ describe("canvas event handlers factory", () => {
     expect(factory(a)).toBe(ha);
   });
 
+  // React can replace the store object in the middle of a drag, so dragstart
+  // and dragend may reach different handlers. The drop must survive that.
+  it("finishes a drag on a different handler than it started on", () => {
+    type Drag = { positioner: unknown; dragTarget: unknown; dropElement: (cb: (target: unknown, at: unknown) => void) => void };
+    const factory = createHandlersFactory();
+    const actions = { setIndicator: () => {}, setNodeEvent: () => {} };
+    const store = () => ({ query: {}, actions }) as unknown as Store;
+    const [started, ended] = [factory(store()), factory(store())] as unknown as Drag[];
+    const indicator = { placement: { index: 1 }, error: null };
+    started.dragTarget = { type: "existing", nodes: ["a"] };
+    started.positioner = { getIndicator: () => indicator, cleanup: () => {} };
+    const drops: unknown[] = [];
+    ended.dropElement((target, at) => drops.push([target, at]));
+    expect(drops).toEqual([[{ type: "existing", nodes: ["a"] }, indicator]]);
+    expect(started.positioner).toBeNull();
+  });
+
+  it("keeps two editors' drags apart", () => {
+    const [a, b] = [createHandlersFactory()(fakeStore()), createHandlersFactory()(fakeStore())] as unknown as { dragTarget: unknown }[];
+    a.dragTarget = { type: "new" };
+    expect(b.dragTarget).toBeNull();
+  });
+
   it("keeps Craft's default options", () => {
     const h = createHandlersFactory()(fakeStore()) as unknown as {
       options: { removeHoverOnMouseleave: boolean; isMultiSelectEnabled: (e: MouseEvent) => boolean };

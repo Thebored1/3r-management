@@ -15,16 +15,24 @@ type Store = Parameters<HandlersFactory>[0];
 // build, so `next dev` looks fine while the built admin cannot drop anything.
 //
 // Passing our own `handlers` factory that caches the instance keeps a single
-// handler across any number of useMemo recomputations, so the whole drag —
-// and the drop — runs against one Positioner. Options mirror Craft's default
-// factory (see @craftjs/core store.tsx).
+// handler across any number of useMemo recomputations. Options mirror Craft's
+// default factory (see @craftjs/core store.tsx).
 //
 // The cache is per store, not one instance for the component's lifetime.
 // <Editor> can create its store more than once (it does on the first mount),
 // and a handler built for a discarded store selects, hovers and drops nodes
 // in a store nothing renders from: every click on the canvas did nothing.
+//
+// That store object is memoised too, so React can also replace it mid-drag:
+// `dragstart` then reaches one instance and `dragend` another, and the drop is
+// lost. It showed up whenever the pointer kept moving before release, as a
+// hand does, and never with a still pointer. So the drag in progress is held
+// here, shared by every instance this editor creates. There is only ever one.
+type DragState = { positioner: unknown; dragTarget: unknown; draggedElementShadow: unknown };
+
 export function createHandlersFactory(): HandlersFactory {
   const instances = new WeakMap<Store, ReturnType<HandlersFactory>>();
+  const drag: DragState = { positioner: null, dragTarget: null, draggedElementShadow: null };
   return (store) => {
     let instance = instances.get(store);
     if (!instance) {
@@ -33,6 +41,16 @@ export function createHandlersFactory(): HandlersFactory {
         removeHoverOnMouseleave: false,
         isMultiSelectEnabled: (e: MouseEvent) => !!e.metaKey,
       });
+      for (const key of Object.keys(drag) as (keyof DragState)[]) {
+        Object.defineProperty(instance, key, {
+          configurable: true,
+          enumerable: true,
+          get: () => drag[key],
+          set: (value: unknown) => {
+            drag[key] = value;
+          },
+        });
+      }
       instances.set(store, instance);
     }
     return instance;

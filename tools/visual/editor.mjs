@@ -4,6 +4,9 @@ import { chromium } from "playwright-core"; import path from "node:path"; import
 const o = process.argv[2]; if (!/^http:\/\/localhost(:\d+)?$/.test(o)) throw new Error("local only");
 const out = path.join(import.meta.dirname, "out/editor"); fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ channel: "chrome" }), c = await b.newContext({ viewport: { width: 1700, height: 1000 } }), g = await c.newPage(), errs = [];
+// A hand is never still: keep moving a little before letting go. A drag that only
+// works with a frozen pointer passes a naive test and fails every real editor.
+const release = async (x, y) => { for (const d of [1, 0, 1, 0]) { await g.waitForTimeout(60); await g.mouse.move(x - d, y); } await g.waitForTimeout(200); await g.mouse.up(); await g.waitForTimeout(700); };
 g.on("pageerror", (e) => errs.push(e.message.slice(0, 200))); g.on("console", (m) => m.type() === "error" && errs.push(m.text().slice(0, 200)));
 const ok = (n, v, x = "") => { console.log(v ? "ok  " : "FAIL", n, x); if (!v) process.exitCode = 1; };
 try {
@@ -12,6 +15,9 @@ try {
   await g.goto(`${o}/admin/collections/pages/${id}`, { waitUntil: "load" }); const cv = g.locator(".nb-canvas-root main"); await cv.locator(".elementor-heading-title").first().waitFor({ timeout: 20000 });
   await g.waitForTimeout(1200); await g.screenshot({ path: `${out}/1-open.png` });
   ok("canvas shows the design", (await cv.locator(".elementor-element").count()) > 100, `${await cv.locator(".elementor-element").count()} elements`);
+  // Left alone, the page must be idle: a save loop once kept a whole core busy.
+  const cdp = await c.newCDPSession(g); await cdp.send("Performance.enable"); const work = async () => (await cdp.send("Performance.getMetrics")).metrics.find((m) => m.name === "TaskDuration").value;
+  await g.waitForTimeout(2500); const w = await work(); await g.waitForTimeout(2000); const busy = Math.round(((await work()) - w) / 0.02); ok("idle when nobody is editing", busy < 20, `${busy}% busy`);
   const bar = g.locator("body > .fixed", { has: g.getByTitle("Duplicate") }), press = async (t) => { await bar.getByTitle(t, { exact: true }).click(); await g.waitForTimeout(350); };
   const undo = async (n = 1) => { for (let i = 0; i < n; i++) { await g.getByTitle("Undo").click(); await g.waitForTimeout(150); } };
   const h = cv.locator("h2.elementor-heading-title").first(); await h.locator("[contenteditable]").click({ position: { x: 20, y: 20 } }); await g.waitForTimeout(400); await g.screenshot({ path: `${out}/2-selected.png` });
@@ -26,12 +32,12 @@ try {
 
   // A real pointer drag, by the handle: production builds are where this can break.
   await buttons.first().click(); await g.waitForTimeout(300); const from = await bar.getByTitle("Drag to move").boundingBox(), to = await buttons.nth(1).boundingBox();
-  await g.mouse.move(from.x + 20, from.y + 10); await g.mouse.down(); await g.mouse.move(from.x + 40, from.y + 30, { steps: 5 }); await g.mouse.move(to.x + to.width - 4, to.y + to.height / 2, { steps: 12 }); await g.waitForTimeout(250); await g.mouse.up(); await g.waitForTimeout(600);
+  await g.mouse.move(from.x + 20, from.y + 10); await g.mouse.down(); await g.mouse.move(from.x + 40, from.y + 30, { steps: 5 }); await g.mouse.move(to.x + to.width - 4, to.y + to.height / 2, { steps: 12 }); await release(to.x + to.width - 4, to.y + to.height / 2);
   const w2 = await words(); ok("drag reorders", w2[0] === w0[1] && w2[1] === w0[0], JSON.stringify(w2)); if (w2[0] !== w0[0]) await undo();
 
   const titles = cv.locator(".elementor-widget-heading"), t0 = await titles.count(), tile = g.locator("aside .grid > button", { hasText: /^Title$/ });
   await tile.scrollIntoViewIfNeeded(); await h.scrollIntoViewIfNeeded(); await g.waitForTimeout(300); const src = await tile.boundingBox(), dst = await h.boundingBox();
-  await g.mouse.move(src.x + 20, src.y + 20); await g.mouse.down(); await g.mouse.move(src.x + 60, src.y + 30, { steps: 5 }); await g.mouse.move(dst.x + 60, dst.y + dst.height - 4, { steps: 12 }); await g.waitForTimeout(250); await g.mouse.up(); await g.waitForTimeout(700);
+  await g.mouse.move(src.x + 20, src.y + 20); await g.mouse.down(); await g.mouse.move(src.x + 60, src.y + 30, { steps: 5 }); await g.mouse.move(dst.x + 60, dst.y + dst.height - 4, { steps: 12 }); await release(dst.x + 60, dst.y + dst.height - 4);
   ok("add a new block by dragging it in", await titles.count() === t0 + 1, `${t0} -> ${await titles.count()}`); if (await titles.count() > t0) await undo();
 
   await h.click({ position: { x: 20, y: 20 } }); await tile.click(); await g.waitForTimeout(500); ok("add a block with a click", await titles.count() === t0 + 1); await undo();

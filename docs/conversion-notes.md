@@ -47,6 +47,19 @@ Use a production build (`npm run build && npm start`). Never send test enquiries
 
 All can be changed in `/admin`, except the menu button colour (`overrides.css`).
 
+## For upstream (nextblocks)
+
+Mechanisms fixed here that the starter still needs:
+
+- **Security:** Next 16.3.0, Payload 3.87.1 and others have critical advisories. Upgraded here, with
+  one fresh migration because the newer Payload changes the schema.
+- **Editor save loop** (`LayoutCanvas.tsx`): saving re-rendered `<Editor>`, which rebuilt Craft's store
+  and triggered another save, for as long as the page was open. Production builds only.
+- **Lost drags** (`handlers.ts`): the drag in progress is shared between handlers.
+- `upgrade-insecure-requests` is sent only for https sites; Safari applies it to localhost.
+- Click-to-add in the insert panel, a floating block toolbar, and a canvas scaled to desktop width.
+- Reply-to and escaped HTML in enquiry emails.
+
 ## Different on purpose
 
 - Search descriptions, a share image and missing photo descriptions were added. None are visible.

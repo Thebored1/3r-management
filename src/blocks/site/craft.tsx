@@ -3,7 +3,7 @@
 // Editor side of the 3R blocks. Every block is wired the same way from its
 // schema: its fields become the settings panel, its text is typed on the page.
 
-import { useEffect, useRef, useState, type ReactElement, type ReactNode, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { Element, useNode } from "@craftjs/core";
 import { LayoutTemplate, Box, Type, Heading1, SquareMenu, Image as ImageIcon, IdCard, MousePointerClick, Hash, List, BadgeCheck, Minus, UserRound, HelpCircle, PanelLeft, Milestone, History, MapPin, Mails } from "lucide-react";
@@ -146,6 +146,9 @@ function makeBlock(type: string) {
   function SiteBlock({ children, ...props }: Props & { children?: ReactNode }) {
     const { connectors: { connect }, actions: { setProp }, selected, hovered, root } = useNode((n) => ({ selected: n.events.selected, hovered: n.events.hovered, root: !n.data.parent }));
     const el = useRef<HTMLDivElement | null>(null);
+    // Stable, so a re-render does not detach and reattach the element: Craft
+    // counts each attachment as a change to the page.
+    const attach = useMemo(() => ({ ref: (r: HTMLDivElement | null) => { el.current = r; if (r) connect(r); } }), [connect]);
     useEffect(() => {
       if (el.current) el.current.style.outline = selected ? "2px solid #4f46e5" : hovered ? "1px solid rgb(79 70 229 / 0.4)" : "";
     }, [selected, hovered]);
@@ -160,7 +163,7 @@ function makeBlock(type: string) {
     const slots = Object.fromEntries((spec.slots?.(props) ?? []).map((s) => [s, <Element key={s} id={s} is={ColumnDrop} canvas />]));
     return (
       <>
-        <View {...props} slots={slots} edit={edit} attach={{ ref: (r: HTMLDivElement | null) => { el.current = r; if (r) connect(r); } }}>
+        <View {...props} slots={slots} edit={edit} attach={attach}>
           {spec.canvas ? children ?? <div className="nb-empty-slot" /> : null}
         </View>
         {selected && !root && <FloatingToolbar target={el} label={spec.displayName ?? type} />}

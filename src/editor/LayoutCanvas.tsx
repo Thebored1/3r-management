@@ -27,6 +27,13 @@ type Nodes = Record<string, unknown>;
 export function LayoutCanvas({ path }: { path?: string }) {
   const { value, setValue, formInitializing } = useField<Nodes | undefined>({ path });
 
+  // Read through a ref so nothing below depends on its identity, which changes
+  // as the form does. See `editor` for why that matters.
+  const save = useRef(setValue);
+  useEffect(() => {
+    save.current = setValue;
+  });
+
   // Craft owns the tree once mounted, so initial data is captured
   // exactly once. Two things matter here:
   //
@@ -67,11 +74,11 @@ export function LayoutCanvas({ path }: { path?: string }) {
     if (write === null) return;
     try {
       // A write that is only the page loading keeps the form unmodified.
-      setValue(JSON.parse(write.json) as Nodes, !write.edited);
+      save.current(JSON.parse(write.json) as Nodes, !write.edited);
     } catch {
       /* a malformed serialize is not worth destroying form state over */
     }
-  }, [setValue]);
+  }, []);
 
   // Craft reports a change when it first loads the page, not only on edits.
   // Written as an edit, that marked every page modified the moment it opened:
@@ -115,6 +122,22 @@ export function LayoutCanvas({ path }: { path?: string }) {
   // One Craft event handler per editor store; see ./handlers.ts.
   const handlers = useMemo(() => createHandlersFactory(), []);
 
+  // Saving into the form re-renders this component, and re-rendering <Editor>
+  // makes Craft build a new store. Every block then reattaches to it, which Craft
+  // reports as a change, which saves again: a production build span like that for
+  // as long as a page was open, using a whole processor core and losing drags
+  // whose store vanished halfway. Holding one element means a save never reaches
+  // <Editor> at all.
+  const editor = useMemo(
+    () =>
+      captured && (
+        <Editor resolver={resolver} handlers={handlers} onNodesChange={(query) => push(query.serialize(), query.history.canUndo())}>
+          <CanvasBody initial={captured.json} />
+        </Editor>
+      ),
+    [captured, handlers, push],
+  );
+
   if (captured === null) {
     return (
       <div className="nb-canvas-root" style={{ display: "grid", placeItems: "center" }}>
@@ -125,9 +148,7 @@ export function LayoutCanvas({ path }: { path?: string }) {
 
   return (
     <div className="nb-canvas-root" ref={rootRef}>
-      <Editor resolver={resolver} handlers={handlers} onNodesChange={(query) => push(query.serialize(), query.history.canUndo())}>
-        <CanvasBody initial={captured.json} />
-      </Editor>
+      {editor}
     </div>
   );
 }

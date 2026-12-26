@@ -76,7 +76,9 @@ grep -rniE "<the site's name>|<its city>|<its phone>" src/ scripts/ tests/ *.md
   production runtime discards that memo mid-drag and Craft's drop silently no-ops, so blocks
   won't drag/drop or reorder. It only bites a production `next build` — `next dev` looks fine and
   a green build proves nothing. Remove the cached factory and drag breaks only once deployed;
-  retest by *dragging a block in a `next build && next start`*, not in dev.
+  retest by *dragging a block in a `next build && next start`*, not in dev. The drag in progress is
+  also shared between handlers, because React can replace Craft's store mid-drag. **Keep the pointer
+  moving when you test**: with a still pointer the bug does not show (`tools/visual/editor.mjs`).
 - **A block has to be registered in four places** — `manifest.ts`, `views.tsx`, the `resolver`
   and `BLOCK_LIST` in `craft.tsx` (the component itself lives in `blocks/kit/`), and `VIEWS` in
   `RenderTree.tsx`. Miss one and it either cannot be added or renders nothing, with no error —
