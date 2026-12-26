@@ -37,6 +37,7 @@ Nothing here needs a terminal.
 | `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | The `service_role` key. Keep it secret. |
 | `SUPABASE_MEDIA_BUCKET` | `media` |
+| `FIRST_ADMIN_EMAIL` | The owner's email, the only one that can create the first user |
 | `SMTP_HOST` | `smtp.resend.com` |
 | `SMTP_PORT` | `465` |
 | `SMTP_USER` | `resend` |
@@ -49,9 +50,9 @@ The first visit fills the empty database with all 15 pages, so it can take a few
 
 ## 4. Straight after the first deploy
 
-1. On the computer with this project, run `npm run create-admin` and type your email and a password.
-   It writes straight to the live database (`TPOOL` in `.env`). Nobody can sign up through the
-   website. Further users are added in `/admin → Users`.
+1. Open `/admin` and create the first user with the address set in `FIRST_ADMIN_EMAIL`. Any other
+   address is refused, and the form disappears once that user exists. Add further users in
+   `/admin → Users`. (`npm run create-admin` does the same from a terminal.)
 2. Send yourself a test enquiry from the Contact page. It should arrive by email and appear in the
    admin under **Submissions**.
 

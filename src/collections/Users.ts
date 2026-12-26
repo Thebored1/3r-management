@@ -78,10 +78,12 @@ export const Users: CollectionConfig = {
         const { totalDocs } = await req.payload.count({ collection: "users" });
         if (totalDocs === 0) {
           // On a live site that open endpoint would let any visitor claim the
-          // admin before its owner does. The first account is made with
-          // `npm run create-admin`, which goes through the local API.
-          if (process.env.NODE_ENV === "production" && req.payloadAPI !== "local") {
-            throw new APIError("Create the first admin with: npm run create-admin", 403, undefined, true);
+          // admin before its owner does, so the welcome form accepts only the
+          // owner's address (FIRST_ADMIN_EMAIL). `npm run create-admin` works too.
+          const owner = process.env.FIRST_ADMIN_EMAIL?.trim().toLowerCase();
+          const isOwner = Boolean(owner) && String(data.email ?? "").trim().toLowerCase() === owner;
+          if (process.env.NODE_ENV === "production" && req.payloadAPI !== "local" && !isOwner) {
+            throw new APIError("Use the site owner's email address to create the first user.", 403, undefined, true);
           }
           return { ...data, role: "admin" };
         }
