@@ -19,3 +19,4 @@ public/uploads/*
 *.db-journal
 
 .vercel
+.env.local

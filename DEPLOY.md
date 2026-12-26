@@ -1,5 +1,11 @@
 # Putting the 3R Management site live
 
+**Where it is now:** live at https://3rmanagement-site.vercel.app (Vercel project `3rmanagement-site`,
+Supabase project in Singapore, database created and filled). To publish code changes, run
+`vercel deploy --prod` in this folder. Still to add in Vercel: `SUPABASE_SERVICE_ROLE_KEY` (photo
+uploads) and the Resend values (emails), then redeploy. `NEXT_PUBLIC_ALLOW_INDEXING` is `false` so the
+copy stays out of search engines; remove it when the real domain points here.
+
 The site runs on Vercel, with its content and uploads in Supabase and its emails sent by Resend.
 Nothing here needs a terminal.
 
