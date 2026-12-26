@@ -9,7 +9,7 @@ import { NavToggle, OffCanvasPanel } from "@/blocks/site/islands";
 // ============================================================
 
 interface Doc { type: string; props?: Record<string, unknown>; children?: Doc[] }
-type LinkItem = { label: string; href: string };
+type LinkItem = { label: string; href: string; children?: LinkItem[] };
 export interface FooterColumn { title: string; links: LinkItem[] }
 
 const widget = (p: Record<string, unknown>, type: string) => ["elementor-element", p.styleId, p.classes, "elementor-widget", `elementor-widget-${type}`].filter(Boolean).join(" ");
@@ -20,7 +20,7 @@ const CHROME_VIEWS: Record<string, (p: never) => ReactNode> = {
     <div className={widget(p, "ekit-nav-menu")}><div className="elementor-widget-container">
       <NavToggle label="Main Menu">
         <ul className="elementskit-navbar-nav elementskit-menu-po-center submenu-click-on-icon">
-          {p.items.map((i) => <li key={i.href + i.label} className="menu-item nav-item elementskit-mobile-builder-content"><a href={i.href} className="ekit-menu-nav-link">{i.label}</a></li>)}
+          {p.items.map((i) => <li key={i.href + i.label} className="menu-item nav-item elementskit-mobile-builder-content"><a href={i.href} className="ekit-menu-nav-link">{i.label}</a><SubMenu items={i.children} /></li>)}
         </ul>
       </NavToggle>
     </div></div>
@@ -38,6 +38,7 @@ const CHROME_VIEWS: Record<string, (p: never) => ReactNode> = {
             <a className={`${i.key ? `elementor-repeater-item-${i.key} ` : ""}ekit_badge_left`} href={i.href}>
               <div className="ekit_page_list_content"><span className="elementor-icon-list-text"><span className="ekit_page_list_title_title">{i.label}</span></span></div>
             </a>
+            <SubMenu items={i.children} />
           </div>
         ))}
       </div></div>
@@ -53,15 +54,23 @@ const CHROME_VIEWS: Record<string, (p: never) => ReactNode> = {
   ),
 };
 
+/** Links under a menu item: a panel on hover on desktop, listed below it elsewhere. */
+function SubMenu({ items }: { items?: LinkItem[] }) {
+  return items?.length ? <ul className="r3-submenu">{items.map((c) => <li key={c.href + c.label}><a href={c.href}>{c.label}</a></li>)}</ul> : null;
+}
+
 type Patch = (doc: Doc) => Doc;
+const withLogo = (d: Doc, logo?: string): Doc => (logo && (d.type === "RPicture" || d.type === "RPictureCard") && d.props?.href === "/" ? { ...d, props: { ...d.props, src: logo } } : d);
+
 function draw(doc: Doc, key: number, patch: Patch): ReactNode {
   const d = patch(doc);
   const View = (SITE_VIEWS[d.type] ?? CHROME_VIEWS[d.type]) as (p: Record<string, unknown>) => ReactNode;
   return <View key={key} {...d.props}>{d.children?.map((c, i) => draw(c, i, patch))}</View>;
 }
 
-export function SiteHeader({ menu, cta }: { menu: LinkItem[]; cta: LinkItem | null }) {
-  const patch: Patch = (d) => {
+export function SiteHeader({ menu, cta, logo }: { menu: LinkItem[]; cta: LinkItem | null; logo?: string }) {
+  const patch: Patch = (raw) => {
+    const d = withLogo(raw, logo);
     if (d.type === "NavMenu" && menu.length) return { ...d, props: { ...d.props, items: menu } };
     if (d.type === "PageList" && menu.length) {
       const keys = (d.props?.items as { key: string }[]).map((i) => i.key);
@@ -73,9 +82,10 @@ export function SiteHeader({ menu, cta }: { menu: LinkItem[]; cta: LinkItem | nu
   return <header className="elementor">{(chrome.header as Doc[]).map((d, i) => draw(d, i, patch))}</header>;
 }
 
-export function SiteFooter({ columns, text }: { columns: FooterColumn[]; text: string }) {
+export function SiteFooter({ columns, text, logo }: { columns: FooterColumn[]; text: string; logo?: string }) {
   let title = 0, list = -1; // the first list is the contact block, then one per column
-  const patch: Patch = (d) => {
+  const patch: Patch = (raw) => {
+    const d = withLogo(raw, logo);
     if (d.type === "RTitle" && columns[title]) return { ...d, props: { ...d.props, html: escapeHtml(columns[title++].title) } };
     if (d.type === "RBullets") {
       const col = columns[list++];

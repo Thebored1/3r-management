@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import type { ReactElement } from "react";
 import { BLOCK_SCHEMA } from "@/blocks/manifest";
 import { VIEWS } from "@/render/RenderTree";
-import { resolver, BLOCK_LIST } from "@/blocks/craft";
+import { resolver, BLOCK_LIST, PALETTE } from "@/blocks/craft";
 
 // ============================================================
 // The four-place registration guard.
@@ -76,8 +76,8 @@ describe("block registration", () => {
       }
     });
 
-    it("has no duplicate labels", () => {
-      const names = BLOCK_LIST.map((b) => b.name);
+    it("has no duplicate labels, sections included", () => {
+      const names = PALETTE.flatMap((p) => p.items.map((b) => b.name));
       expect(names).toEqual([...new Set(names)]);
     });
   });

@@ -210,16 +210,15 @@ export const SiteSettings: GlobalConfig = {
           name: "header",
           label: "Header",
           fields: [
-            { name: "sticky", type: "checkbox", defaultValue: true, label: "Stick to top on scroll" },
+            { name: "sticky", admin: { hidden: true }, type: "checkbox", defaultValue: true, label: "Stick to top on scroll" },
             {
-              name: "overlay",
+              name: "overlay", admin: { hidden: true },
               type: "checkbox",
               defaultValue: false,
               label: "Sit over the page",
-              admin: { description: "Transparent, fixed bar — use when the first section is a full-bleed hero." },
             },
             {
-              name: "linkStyle",
+              name: "linkStyle", admin: { hidden: true },
               type: "select",
               defaultValue: "normal",
               options: [
@@ -228,7 +227,7 @@ export const SiteSettings: GlobalConfig = {
               ],
             },
             {
-              name: "menuStyle",
+              name: "menuStyle", admin: { hidden: true },
               type: "select",
               defaultValue: "inline",
               options: [
@@ -236,10 +235,10 @@ export const SiteSettings: GlobalConfig = {
                 { label: "Logo + button only", value: "minimal" },
               ],
             },
-            { name: "logoImage", type: "upload", relationTo: "media", admin: { description: "Falls back to the site name." } },
-            { name: "background", type: "text", defaultValue: "#ffffff" },
-            { name: "textColor", type: "text", defaultValue: "#171717" },
-            { name: "borderColor", type: "text", defaultValue: "rgba(0,0,0,0.1)" },
+            { name: "logoImage", type: "upload", relationTo: "media", admin: { description: "Replaces the logo in the header and footer. Use a transparent PNG or WebP, about 243 x 70 pixels or larger in the same shape." } },
+            { name: "background", admin: { hidden: true }, type: "text", defaultValue: "#ffffff" },
+            { name: "textColor", admin: { hidden: true }, type: "text", defaultValue: "#171717" },
+            { name: "borderColor", admin: { hidden: true }, type: "text", defaultValue: "rgba(0,0,0,0.1)" },
             {
               name: "items",
               type: "array",
@@ -270,8 +269,8 @@ export const SiteSettings: GlobalConfig = {
                 { name: "enabled", type: "checkbox", defaultValue: false },
                 { name: "label", type: "text" },
                 { name: "href", type: "text" },
-                { name: "bgColor", type: "text", defaultValue: "#171717" },
-                { name: "textColor", type: "text", defaultValue: "#ffffff" },
+                { name: "bgColor", admin: { hidden: true }, type: "text", defaultValue: "#171717" },
+                { name: "textColor", admin: { hidden: true }, type: "text", defaultValue: "#ffffff" },
               ],
             },
           ],
@@ -280,8 +279,8 @@ export const SiteSettings: GlobalConfig = {
           name: "footer",
           label: "Footer",
           fields: [
-            { name: "background", type: "text", defaultValue: "#fafafa" },
-            { name: "textColor", type: "text", defaultValue: "#525252" },
+            { name: "background", admin: { hidden: true }, type: "text", defaultValue: "#fafafa" },
+            { name: "textColor", admin: { hidden: true }, type: "text", defaultValue: "#525252" },
             { name: "text", type: "text", label: "Small print" },
             {
               name: "columns",
@@ -300,7 +299,7 @@ export const SiteSettings: GlobalConfig = {
               ],
             },
             {
-              name: "social",
+              name: "social", admin: { hidden: true },
               type: "array",
               label: "Social links",
               fields: [

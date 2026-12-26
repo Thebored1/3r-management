@@ -27,9 +27,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             when no provider is configured. */}
         <Analytics config={ANALYTICS} nonce={nonce} />
         <a className="skip-link screen-reader-text" href="#content">Skip to content</a>
-        <SiteHeader menu={header.items} cta={header.cta} />
+        <SiteHeader menu={header.items} cta={header.cta} logo={header.logoImage} />
         <main id="content">{children}</main>
-        <SiteFooter columns={footer.columns} text={footer.text} />
+        <SiteFooter columns={footer.columns} text={footer.text} logo={header.logoImage} />
       </body>
     </html>
   );

@@ -29,10 +29,12 @@ try {
   await g.mouse.move(from.x + 20, from.y + 10); await g.mouse.down(); await g.mouse.move(from.x + 40, from.y + 30, { steps: 5 }); await g.mouse.move(to.x + to.width - 4, to.y + to.height / 2, { steps: 12 }); await g.waitForTimeout(250); await g.mouse.up(); await g.waitForTimeout(600);
   const w2 = await words(); ok("drag reorders", w2[0] === w0[1] && w2[1] === w0[0], JSON.stringify(w2)); if (w2[0] !== w0[0]) await undo();
 
-  const titles = cv.locator(".elementor-widget-heading"), t0 = await titles.count(), tile = g.locator("aside .grid > div", { hasText: /^Title$/ });
+  const titles = cv.locator(".elementor-widget-heading"), t0 = await titles.count(), tile = g.locator("aside .grid > button", { hasText: /^Title$/ });
   await tile.scrollIntoViewIfNeeded(); await h.scrollIntoViewIfNeeded(); await g.waitForTimeout(300); const src = await tile.boundingBox(), dst = await h.boundingBox();
   await g.mouse.move(src.x + 20, src.y + 20); await g.mouse.down(); await g.mouse.move(src.x + 60, src.y + 30, { steps: 5 }); await g.mouse.move(dst.x + 60, dst.y + dst.height - 4, { steps: 12 }); await g.waitForTimeout(250); await g.mouse.up(); await g.waitForTimeout(700);
   ok("add a new block by dragging it in", await titles.count() === t0 + 1, `${t0} -> ${await titles.count()}`); if (await titles.count() > t0) await undo();
+
+  await h.click({ position: { x: 20, y: 20 } }); await tile.click(); await g.waitForTimeout(500); ok("add a block with a click", await titles.count() === t0 + 1); await undo();
 
   const pic = cv.locator(".elementor-widget-image img:visible").first(); await pic.scrollIntoViewIfNeeded(); await pic.click(); await g.waitForTimeout(400); await g.screenshot({ path: `${out}/3-picture.png` });
   ok("photo has picker and alt text", await g.getByText("Alt text").count() > 0 && await g.locator("aside").getByRole("button", { name: /library|choose|replace|upload/i }).count() > 0);

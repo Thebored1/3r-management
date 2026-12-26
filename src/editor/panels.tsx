@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useEditor } from "@craftjs/core";
 import { ChevronRight, Settings2 } from "lucide-react";
-import { BLOCK_LIST } from "@/blocks/craft";
+import { PALETTE, type BlockDef } from "@/blocks/craft";
 
 // ============================================================
 // Editor panels shared by any host that mounts the canvas:
@@ -36,24 +36,63 @@ export function PanelTab({
   );
 }
 
-/** Drag-to-canvas block palette. */
+/** Insert palette: designed sections first, then single blocks. */
 export function Inserter() {
-  const { connectors } = useEditor();
   return (
     <div className="p-3">
-      <p className="mb-2 px-1 text-[11px] text-neutral-400">Drag onto the canvas</p>
+      {PALETTE.map((p) => <Palette key={p.title} {...p} />)}
+    </div>
+  );
+}
+
+/**
+ * Adds a block next to the selection. A whole section always goes to the top
+ * level of the page, below the section being edited: dropped by hand it would
+ * land inside whichever box happened to be under the pointer.
+ */
+function useAdd() {
+  const { actions, query } = useEditor();
+  return (item: BlockDef, whole: boolean) => {
+    const root = "ROOT";
+    const selected = query.getEvent("selected").first();
+    let parent = root;
+    let index = query.node(root).get().data.nodes.length;
+    if (selected && selected !== root && query.node(selected).get()) {
+      const line = [selected, ...query.node(selected).ancestors(true)];
+      const at = whole ? line[line.indexOf(root) - 1] : selected;
+      const holder = at && query.node(at).get().data.parent;
+      if (at && holder && query.node(holder).isCanvas()) {
+        parent = holder;
+        index = query.node(holder).get().data.nodes.indexOf(at) + 1;
+      }
+    }
+    const tree = query.parseReactElement(item.make()).toNodeTree();
+    actions.addNodeTree(tree, parent, index);
+    actions.selectNode(tree.rootNodeId);
+    requestAnimationFrame(() => query.node(tree.rootNodeId).get()?.dom?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+  };
+}
+
+function Palette({ title, items, whole = false }: { title: string; items: BlockDef[]; whole?: boolean }) {
+  const { connectors } = useEditor();
+  const add = useAdd();
+  return (
+    <div className="mb-4">
+      <p className="mb-2 px-1 text-[11px] text-neutral-500">{title}: {whole ? "click to add below" : "drag, or click to add"}</p>
       <div className="grid grid-cols-2 gap-2">
-        {BLOCK_LIST.map((b) => (
-          <div
+        {items.map((b) => (
+          <button
             key={b.name}
+            type="button"
             ref={(r) => {
-              if (r) connectors.create(r, b.make());
+              if (r && !whole) connectors.create(r, b.make());
             }}
-            className="flex cursor-grab flex-col items-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-2 py-3 text-[12px] font-medium text-neutral-700 transition-colors hover:border-indigo-400 hover:bg-indigo-50/50 hover:text-indigo-700 active:cursor-grabbing"
+            onClick={() => add(b, whole)}
+            className={`flex flex-col items-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-2 py-3 text-center text-[12px] font-medium text-neutral-700 transition-colors hover:border-indigo-400 hover:bg-indigo-50/50 hover:text-indigo-700 ${whole ? "cursor-pointer" : "cursor-grab active:cursor-grabbing"}`}
           >
             <span className="text-neutral-400">{b.icon}</span>
             {b.name}
-          </div>
+          </button>
         ))}
       </div>
     </div>

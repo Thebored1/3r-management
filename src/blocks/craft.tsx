@@ -29,7 +29,7 @@ export { Icon, Heading, Text, Button, ImageBlock } from "./kit/content";
 export { Spacer, Divider, Faq, Form, LinkList } from "./kit/elements";
 export { ProductGrid, CartSummary, CheckoutForm, ProductDetail, AddToCart } from "./kit/commerce";
 
-import { siteResolver, siteBlockList } from "./site/craft";
+import { siteResolver, siteBlockList, siteSectionList, newPage } from "./site/craft";
 
 /* ---------------- registry ---------------- */
 
@@ -66,8 +66,13 @@ export interface BlockDef {
   make: () => ReactElement;
 }
 
-export const BLOCK_LIST: BlockDef[] = [
-  ...siteBlockList,
+export { newPage };
+
+/** Whole designed sections, offered above the single blocks. */
+export const SECTION_LIST: BlockDef[] = siteSectionList;
+
+/** The starter's own blocks: no 3R styling until settings are changed by hand. */
+const PLAIN_LIST: BlockDef[] = [
   { name: "Heading", icon: <Heading1 size={15} />, make: () => <Heading /> },
   { name: "Text", icon: <Type size={15} />, make: () => <Text /> },
   { name: "Image", icon: <ImageIcon size={15} />, make: () => <ImageBlock /> },
@@ -88,4 +93,13 @@ export const BLOCK_LIST: BlockDef[] = [
   { name: "Form", icon: <Mails size={15} />, make: () => <Form /> },
   { name: "Links", icon: <Link2 size={15} />, make: () => <LinkList /> },
   // The shop blocks stay registered but are not offered: this site has no shop.
+];
+
+export const BLOCK_LIST: BlockDef[] = [...siteBlockList, ...PLAIN_LIST];
+
+/** The insert panel, in the order an editor should reach for them. */
+export const PALETTE: { title: string; items: BlockDef[]; whole?: boolean }[] = [
+  { title: "Sections", items: SECTION_LIST, whole: true },
+  { title: "Blocks", items: siteBlockList },
+  { title: "Plain blocks", items: PLAIN_LIST },
 ];

@@ -1,0 +1,486 @@
+[
+ {
+  "name": "Banner",
+  "tree": {
+   "type": "RBox",
+   "props": {
+    "styleId": "s-1fe6420-2",
+    "classes": "e-flex e-con-boxed e-con e-parent",
+    "boxed": true,
+    "bgImage": "/site/2026-09/Screenshot-2026-08-07-at-07-38-29-Digital-Platform-3R-Management-7.webp",
+    "bgImageMobile": "/site/2026-09/Company.webp"
+   },
+   "children": [
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-09ac768-2",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RTitle",
+       "props": {
+        "styleId": "s-aee57ee-3",
+        "classes": "elementor-widget__width-initial",
+        "tag": "h1",
+        "html": "Your heading with <span class=\"r3-ink-2\">gold words</span>"
+       }
+      }
+     ]
+    },
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-1c9523e-2",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": []
+    }
+   ]
+  }
+ },
+ {
+  "name": "Text and photo",
+  "tree": {
+   "type": "RBox",
+   "props": {
+    "styleId": "s-17a3e5e-2",
+    "classes": "e-flex e-con-boxed e-con e-parent",
+    "boxed": true
+   },
+   "children": [
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-8c778c2",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RBox",
+       "props": {
+        "styleId": "s-c089203-2",
+        "classes": "e-con-full e-flex e-con e-child",
+        "boxed": false
+       },
+       "children": [
+        {
+         "type": "RIconCard",
+         "props": {
+          "styleId": "s-1723370-2",
+          "classes": "elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-widget-tablet__width-inherit",
+          "icon": "",
+          "title": "Your title",
+          "titleTag": "h2",
+          "href": "",
+          "description": ""
+         }
+        },
+        {
+         "type": "RText",
+         "props": {
+          "styleId": "s-e3196b3",
+          "classes": "elementor-widget__width-inherit",
+          "html": "<p>Write a short paragraph here. Two or three sentences work best in this space.</p>"
+         }
+        }
+       ]
+      },
+      {
+       "type": "RBox",
+       "props": {
+        "styleId": "s-a611b18",
+        "classes": "e-con-full e-flex e-con e-child",
+        "boxed": false
+       },
+       "children": [
+        {
+         "type": "RPicture",
+         "props": {
+          "styleId": "",
+          "classes": "",
+          "src": "/site/2026-12/Bio-CNG-plant.webp",
+          "alt": "Bio CNG plant",
+          "size": "large",
+          "href": ""
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "Dark card and text",
+  "tree": {
+   "type": "RBox",
+   "props": {
+    "styleId": "s-205dd63",
+    "classes": "e-flex e-con-boxed e-con e-parent",
+    "boxed": true
+   },
+   "children": [
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-216a792",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RBox",
+       "props": {
+        "styleId": "s-182cf01",
+        "classes": "e-con-full e-flex e-con e-child",
+        "boxed": false
+       },
+       "children": [
+        {
+         "type": "RIconCard",
+         "props": {
+          "styleId": "s-7564862",
+          "classes": "elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-widget-tablet__width-inherit",
+          "icon": "",
+          "title": "Your title",
+          "titleTag": "h2",
+          "href": "",
+          "description": ""
+         }
+        },
+        {
+         "type": "RText",
+         "props": {
+          "styleId": "s-ba33b42",
+          "classes": "elementor-widget__width-inherit",
+          "html": "<p>Write a short paragraph here. Two or three sentences work best in this space.</p>"
+         }
+        }
+       ]
+      },
+      {
+       "type": "RBox",
+       "props": {
+        "styleId": "s-e28fdf3",
+        "classes": "e-con-full e-flex e-con e-child",
+        "boxed": false
+       },
+       "children": [
+        {
+         "type": "RIconCard",
+         "props": {
+          "styleId": "s-25d2625-2",
+          "classes": "elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-widget-tablet__width-inherit",
+          "icon": "",
+          "title": "Your title",
+          "titleTag": "h2",
+          "href": "",
+          "description": ""
+         }
+        },
+        {
+         "type": "RText",
+         "props": {
+          "styleId": "s-204392e",
+          "classes": "elementor-widget__width-inherit",
+          "html": "<p>Write a short paragraph here. Two or three sentences work best in this space.</p>"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "Card and FAQ",
+  "tree": {
+   "type": "RBox",
+   "props": {
+    "styleId": "s-71ac4f1",
+    "classes": "e-flex e-con-boxed e-con e-parent",
+    "boxed": true
+   },
+   "children": [
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-0ba913b",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RBox",
+       "props": {
+        "styleId": "s-06819af",
+        "classes": "e-con-full e-flex e-con e-child",
+        "boxed": false
+       },
+       "children": [
+        {
+         "type": "RIconCard",
+         "props": {
+          "styleId": "s-f98e7e7",
+          "classes": "elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-widget-tablet__width-inherit",
+          "icon": "",
+          "title": "Your title",
+          "titleTag": "h2",
+          "href": "",
+          "description": ""
+         }
+        },
+        {
+         "type": "RText",
+         "props": {
+          "styleId": "s-94a13be",
+          "classes": "elementor-widget__width-inherit",
+          "html": "<p>Write a short paragraph here. Two or three sentences work best in this space.</p>"
+         }
+        }
+       ]
+      },
+      {
+       "type": "RBox",
+       "props": {
+        "styleId": "s-6afff97",
+        "classes": "e-con-full e-flex e-con e-child",
+        "boxed": false
+       },
+       "children": [
+        {
+         "type": "RIconCard",
+         "props": {
+          "styleId": "s-ac0cb6f",
+          "classes": "elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-widget-tablet__width-inherit",
+          "icon": "",
+          "title": "Your title",
+          "titleTag": "h2",
+          "href": "",
+          "description": ""
+         }
+        },
+        {
+         "type": "RAccordion",
+         "props": {
+          "styleId": "s-1551519",
+          "classes": "",
+          "items": [
+           {
+            "question": "Question 1?",
+            "answer": "The answer.",
+            "styleIds": "s-0825f68 s-953ecad s-7c2afda"
+           },
+           {
+            "question": "Question 2?",
+            "answer": "The answer.",
+            "styleIds": "s-1a0fb86 s-825ffc9 s-400f231"
+           },
+           {
+            "question": "Question 3?",
+            "answer": "The answer.",
+            "styleIds": "s-5840b5c s-f9371f3 s-270dac1"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "Four facts",
+  "tree": {
+   "type": "RBox",
+   "props": {
+    "styleId": "s-35a5395",
+    "classes": "e-flex e-con-boxed e-con e-parent",
+    "boxed": true
+   },
+   "children": [
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-6a2fcc4",
+      "classes": "e-con-full elementor-hidden-mobile e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RIconCard",
+       "props": {
+        "styleId": "s-3ed3491",
+        "classes": "elementor-widget__width-initial",
+        "icon": "",
+        "title": "Your title",
+        "titleTag": "h3",
+        "href": "",
+        "description": "A line that supports the title."
+       }
+      },
+      {
+       "type": "RIconCard",
+       "props": {
+        "styleId": "s-32abdf9",
+        "classes": "elementor-widget__width-initial",
+        "icon": "",
+        "title": "Your title",
+        "titleTag": "h3",
+        "href": "",
+        "description": "A line that supports the title."
+       }
+      },
+      {
+       "type": "RIconCard",
+       "props": {
+        "styleId": "s-85b9026",
+        "classes": "elementor-widget__width-initial",
+        "icon": "",
+        "title": "Your title",
+        "titleTag": "h3",
+        "href": "",
+        "description": "A line that supports the title."
+       }
+      },
+      {
+       "type": "RIconCard",
+       "props": {
+        "styleId": "s-820780d",
+        "classes": "elementor-widget__width-initial",
+        "icon": "",
+        "title": "Your title",
+        "titleTag": "h3",
+        "href": "",
+        "description": "A line that supports the title."
+       }
+      }
+     ]
+    },
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-37e75cc",
+      "classes": "e-con-full elementor-hidden-desktop elementor-hidden-tablet e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RBox",
+       "props": {
+        "styleId": "s-e5959c2",
+        "classes": "e-con-full e-flex e-con e-child",
+        "boxed": false
+       },
+       "children": [
+        {
+         "type": "RIconCard",
+         "props": {
+          "styleId": "s-5b0e8e4",
+          "classes": "elementor-widget__width-initial elementor-widget-mobile__width-inherit",
+          "icon": "",
+          "title": "Your title",
+          "titleTag": "h3",
+          "href": "",
+          "description": "A line that supports the title."
+         }
+        },
+        {
+         "type": "RIconCard",
+         "props": {
+          "styleId": "s-5df9210",
+          "classes": "elementor-widget__width-initial elementor-widget-mobile__width-inherit",
+          "icon": "",
+          "title": "Your title",
+          "titleTag": "h3",
+          "href": "",
+          "description": "A line that supports the title."
+         }
+        }
+       ]
+      },
+      {
+       "type": "RIconCard",
+       "props": {
+        "styleId": "s-645d627",
+        "classes": "elementor-widget__width-initial elementor-widget-mobile__width-inherit",
+        "icon": "",
+        "title": "Your title",
+        "titleTag": "h3",
+        "href": "",
+        "description": "A line that supports the title."
+       }
+      },
+      {
+       "type": "RIconCard",
+       "props": {
+        "styleId": "s-c899c39",
+        "classes": "elementor-widget__width-initial elementor-widget-mobile__width-inherit",
+        "icon": "",
+        "title": "Your title",
+        "titleTag": "h3",
+        "href": "",
+        "description": "A line that supports the title."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "Call to action",
+  "tree": {
+   "type": "RBox",
+   "props": {
+    "styleId": "s-74baaf5",
+    "classes": "e-flex e-con-boxed e-con e-parent",
+    "boxed": true
+   },
+   "children": [
+    {
+     "type": "RBox",
+     "props": {
+      "styleId": "s-3d56033",
+      "classes": "e-con-full e-flex e-con e-child",
+      "boxed": false
+     },
+     "children": [
+      {
+       "type": "RIconCard",
+       "props": {
+        "styleId": "s-83ac996",
+        "classes": "",
+        "icon": "",
+        "title": "Your title",
+        "titleTag": "h2",
+        "href": "",
+        "description": "A line that supports the title."
+       }
+      },
+      {
+       "type": "RButton",
+       "props": {
+        "styleId": "s-c03bf23",
+        "classes": "elementor-align-left",
+        "text": "Get in Touch",
+        "href": "/contact-us",
+        "newTab": false,
+        "icon": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

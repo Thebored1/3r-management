@@ -1072,14 +1072,11 @@ export interface SiteSetting {
   };
   header?: {
     sticky?: boolean | null;
-    /**
-     * Transparent, fixed bar — use when the first section is a full-bleed hero.
-     */
     overlay?: boolean | null;
     linkStyle?: ('normal' | 'caps') | null;
     menuStyle?: ('inline' | 'minimal') | null;
     /**
-     * Falls back to the site name.
+     * Replaces the logo in the header and footer. Use a transparent PNG or WebP, about 243 x 70 pixels or larger in the same shape.
      */
     logoImage?: (number | null) | Media;
     background?: string | null;

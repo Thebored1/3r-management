@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useField } from "@payloadcms/ui";
-import { Editor, Frame, Element, useEditor } from "@craftjs/core";
+import { Editor, Frame, useEditor } from "@craftjs/core";
 import { Undo2, Redo2, Plus, Layers as LayersIcon } from "lucide-react";
-import { resolver, Section, Heading, Text } from "@/blocks/craft";
+import { resolver, newPage } from "@/blocks/craft";
 import { Inserter, LayerTree, Inspector, PanelTab } from "@/editor/panels";
 import { createHandlersFactory, guardCanvasEvent } from "@/editor/handlers";
 import "./canvas.css";
@@ -225,10 +225,7 @@ function CanvasBody({ initial }: { initial?: string }) {
         >
           <div className="r3-site elementor-default elementor-kit-6 mx-auto bg-white shadow-sm ring-1 ring-black/5" style={{ zoom }}>
             <Frame data={initial}>
-              <Element is={Section} canvas>
-                <Heading text="A new page" level={1} size={52} />
-                <Text html="<p>Drag blocks in from the left, or type / to insert one.</p>" />
-              </Element>
+              {newPage()}
             </Frame>
           </div>
         </main>

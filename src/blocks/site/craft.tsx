@@ -6,13 +6,14 @@
 import { useEffect, useRef, useState, type ReactElement, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { Element, useNode } from "@craftjs/core";
-import { Box, Type, Heading1, SquareMenu, Image as ImageIcon, IdCard, MousePointerClick, Hash, List, BadgeCheck, Minus, UserRound, HelpCircle, PanelLeft, Milestone, History, MapPin, Mails } from "lucide-react";
+import { LayoutTemplate, Box, Type, Heading1, SquareMenu, Image as ImageIcon, IdCard, MousePointerClick, Hash, List, BadgeCheck, Minus, UserRound, HelpCircle, PanelLeft, Milestone, History, MapPin, Mails } from "lucide-react";
 import { defaultsFor, type PropSpec } from "../manifest";
 import { ColumnDrop } from "../kit/containers";
 import { BlockToolbar, useBlockProps } from "../kit/shell";
 import { AltInput, altKeyFor, Group, ListControl, MediaControl, NumberSlider, Row, Segmented, TextInput } from "@/editor/controls";
 import { sanitizeHtml } from "@/lib/doc";
 import icons from "@/site/icons.json";
+import sections from "@/site/sections.json";
 import { SITE_SCHEMA } from "./schema";
 import { SITE_VIEWS, SvgIcon, type Edit } from "./views";
 
@@ -178,3 +179,19 @@ export const siteBlockList = Object.keys(ICONS).map((type) => {
   const Block = siteResolver[type];
   return { name: SITE_SCHEMA[type].displayName as string, icon: ICONS[type], make: (): ReactElement => (SITE_SCHEMA[type].canvas ? <Element is={Block} canvas /> : <Block />) };
 });
+
+interface SectionDoc { type: string; props?: Props; children?: SectionDoc[] }
+
+function build(doc: SectionDoc, key?: number): ReactElement {
+  const Block = siteResolver[doc.type];
+  const props = { ...defaultsFor(doc.type), ...doc.props };
+  return SITE_SCHEMA[doc.type].canvas
+    ? <Element key={key} is={Block} canvas {...props}>{doc.children?.map(build)}</Element>
+    : <Block key={key} {...props} />;
+}
+
+/** The site's own section designs with placeholder text (src/site/sections.json). */
+export const siteSectionList = (sections as { name: string; tree: SectionDoc }[]).map(({ name, tree }) => ({ name, icon: <LayoutTemplate size={15} />, make: () => build(tree) }));
+
+/** What a new page starts from. */
+export const newPage = (): ReactElement => build({ type: "RPage", children: ["Banner", "Text and photo", "Call to action"].map((n) => (sections as { name: string; tree: SectionDoc }[]).find((s) => s.name === n)!.tree) });
