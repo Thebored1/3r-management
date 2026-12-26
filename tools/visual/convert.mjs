@@ -135,6 +135,17 @@ function icon($, svg, hint) {
 }
 
 const media = {};
+// Descriptions for photos the original leaves undescribed (for screen readers).
+const ALT = {
+  "cqcoq0cqcoq0cqco": "The Ecosmartly dashboard on a desktop monitor and a phone",
+  "Biomass_transportation": "A truck loaded with straw bales leaving a biomass storage yard",
+  "jn0cubjn0cubjn0c-1-2-2": "An operator monitoring a material recovery facility on screen, beside sorting conveyors",
+  "Transportation-1": "Sanitation workers sweeping a street and loading a bin into a collection truck",
+  "Anaerobic_digestion_facility": "An anaerobic digestion plant with green digester tanks and a gas holder",
+  "Landfill_liner": "An engineer inspecting the liner, gravel and drainage pipes of an engineered landfill",
+  "Municipal-waste-collection-1": "A 3R Management collection truck and crew emptying roadside bins",
+};
+const describe = (src, alt) => alt || Object.entries(ALT).find(([k]) => src.includes(k))?.[1] || "";
 function image($, img) {
   const src = asset(img.attr("src"));
   media[src] ??= {
@@ -144,7 +155,7 @@ function image($, img) {
     sizes: img.attr("sizes"),
     loading: img.attr("loading"),
   };
-  return { src, alt: img.attr("alt") ?? "" };
+  return { src, alt: describe(src, img.attr("alt") ?? "") };
 }
 
 const inline = new Map(); // style attribute -> class
@@ -276,7 +287,7 @@ function node($, e, post) {
     case "elementskit-team": {
       icon($, one(".ekit-team-modal-close svg"), "close");
       const img = image($, one(".profile-header img"));
-      return { type: "RTeam", props: { ...props, photo: img.src, photoAlt: img.alt, name: tidy(one(".profile-title").text()), role: tidy(one(".profile-designation").text()), bio: tidy(one(".ekit-team-modal-content").text()) } };
+      return { type: "RTeam", props: { ...props, photo: img.src, photoAlt: img.alt || tidy(one(".profile-title").text()), name: tidy(one(".profile-title").text()), role: tidy(one(".profile-designation").text()), bio: tidy(one(".ekit-team-modal-content").text()) } };
     }
     case "nested-accordion":
       icon($, one(".e-opened svg"), "minus");

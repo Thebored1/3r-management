@@ -276,7 +276,8 @@ export const getSiteSettings = cache(async function getSiteSettings(): Promise<G
     site: {
       name: str(site.name, DEFAULT_GLOBALS.site.name),
       description: str(site.description, DEFAULT_GLOBALS.site.description),
-      defaultImage: share && typeof share === "object" ? str(share.url) : "",
+      // Until one is chosen in Site Settings, links share the home page's picture.
+      defaultImage: (share && typeof share === "object" ? str(share.url) : "") || "/site/share.jpg",
       // Payload arrays cannot hold bare strings, so these arrive wrapped.
       sameAs: arr(site.sameAs)
         .map((s) => str(s.url))
