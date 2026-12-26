@@ -55,7 +55,11 @@ redirect to the new ones by themselves.
 
 ## Editing the site
 
-- **Pages:** `/admin → Pages`. Click any text to type, or select a block to change its images, links
-  and icon. Every save is kept under **Versions**.
-- **Menu, header button and footer links:** `/admin → Site Settings`.
+- **Pages:** `/admin → Pages`. Click any text to type, or select a block to change its photo, link or
+  icon. The small toolbar on a selected block moves, copies or deletes it. Every save is kept under
+  **Versions**, so you can always go back.
+- **New pages:** a new page starts with a banner, text with a photo, and a call to action. Under
+  **Sections**, click a design to add it below the section you are working on.
+- **Logo, menu, dropdown links, header button and footer links:** `/admin → Site Settings`.
+- **Search and sharing:** each page's **SEO** tab.
 - **Enquiries:** `/admin → Submissions`.

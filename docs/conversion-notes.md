@@ -13,6 +13,7 @@ pixel. All 15 pages are CMS content; there are no code-only routes.
 | Header and footer | `src/site/chrome.tsx`, layout in `chrome.json` (generated); links from Site Settings |
 | Icons, image sizes, **generated** | `src/site/icons.json`, `src/site/media.json` |
 | Page content for a new database | `src/seed/site/` (`pages.json` is generated) |
+| Ready-made sections in the editor, **generated** | `src/site/sections.json` |
 | Enquiry email | `src/lib/form-email.ts` |
 
 **How styling works.** Every distinct look is one class, `s-<id>`, held in a block's `styleId`. It
@@ -30,7 +31,8 @@ node tools/visual/capture.mjs <shotsDir> 390,1440 <urls>  # reference screenshot
 node tools/visual/diff.mjs <shotsDir> http://localhost:3000 all   # every page and width
 node tools/visual/states.mjs http://localhost:3056 http://localhost:3000   # menus, tabs, hovers, form
 node tools/visual/structure.mjs <refDir> http://localhost:3000    # element by element
-node --env-file=.env tools/visual/editor.mjs http://localhost:3000  # the admin editor
+node --env-file=.env tools/visual/editor.mjs http://localhost:3000   # the admin editor
+node --env-file=.env tools/visual/newpage.mjs http://localhost:3000  # building a new page
 ```
 
 Use a production build (`npm run build && npm start`). Never send test enquiries to the live site.
