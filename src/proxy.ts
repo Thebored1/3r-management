@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ANALYTICS, analyticsCsp } from "@/lib/analytics";
 import { supabaseHostname } from "@/lib/supabase-host";
+import { SITE_URL } from "@/lib/site-url";
 
 /**
  * Nonce-based Content-Security-Policy for the public site.
@@ -57,7 +58,9 @@ export function proxy(request: NextRequest) {
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'self'",
-    ...(isDev ? [] : ["upgrade-insecure-requests"]),
+    // Only on an https site: Safari applies it to http://localhost too, which
+    // would block every stylesheet and script of a local production build.
+    ...(SITE_URL.startsWith("https://") ? ["upgrade-insecure-requests"] : []),
   ].join("; ");
 
   // Next reads the nonce back out of this request header and stamps it onto
