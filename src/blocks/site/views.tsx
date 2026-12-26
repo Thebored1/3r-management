@@ -64,7 +64,11 @@ export function Img({ src, alt, className }: { src?: string; alt?: string; class
   return <img src={src} alt={alt ?? ""} className={className} width={m.width} height={m.height} srcSet={m.srcSet} sizes={m.sizes} loading={m.loading === "lazy" ? "lazy" : undefined} decoding="async" />;
 }
 
-const rich = (p: Base, path: string, html?: string) => (p.edit ? { children: p.edit(path, true) } : { dangerouslySetInnerHTML: { __html: sanitizeHtml(html ?? "") } });
+/** The map pin is drawn the same on every device, as WordPress did, instead of
+ *  using each device's own emoji. */
+const pins = (html: string) => html.replaceAll("📍", '<img class="r3-pin" src="/site/pin.svg" alt="📍">');
+
+const rich = (p: Base, path: string, html?: string) => (p.edit ? { children: p.edit(path, true) } : { dangerouslySetInnerHTML: { __html: pins(sanitizeHtml(html ?? "")) } });
 const text = (p: Base, path: string, value?: ReactNode) => (p.edit ? p.edit(path) : value);
 
 /* ---------------- containers ---------------- */

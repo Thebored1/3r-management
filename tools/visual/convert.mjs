@@ -87,6 +87,7 @@ for (const f of postFiles) {
 
 const looks = new Map(); // element id -> Map(hash -> class)
 const lookRules = new Map(); // class -> rules
+const lookPost = new Map(); // class -> stylesheet it came from
 const backgrounds = new Map(); // class -> { base, tablet, mobile }
 function styleFor(post, el) {
   const rules = owned.get(`${post}/${el}`);
@@ -109,6 +110,7 @@ function styleFor(post, el) {
     const cls = `s-${el}${byHash.size ? `-${byHash.size + 1}` : ""}`;
     byHash.set(hash, cls);
     lookRules.set(cls, out);
+    lookPost.set(cls, post);
   }
   return { cls: byHash.get(hash), bg };
 }
@@ -471,7 +473,7 @@ const parts = [];
 const add = (name, css) => { if (css.trim()) parts.push(`/* ${name} */\n${css.trim()}`); };
 
 const fontCss = ["montserrat", "roboto"].map((f) => cssFile(`wp-content__uploads__elementor__google-fonts__css__${f}.css`)).join("\n");
-const faces = [...fontCss.matchAll(/\/\* ([\w-]+) \*\/\s*(@font-face\s*\{[^}]+\})/g)].filter((m) => /^(latin|math|symbols)/.test(m[1]) && /font-style:\s*normal/.test(m[2]) && /font-weight:\s*(300|400|500|600|700)/.test(m[2]));
+const faces = [...fontCss.matchAll(/\/\* ([\w-]+) \*\/\s*(@font-face\s*\{[^}]+\})/g)].filter((m) => /^(latin|math|symbols)/.test(m[1]) && (/font-style:\s*normal/.test(m[2]) || /Roboto/.test(m[2])) && /font-weight:\s*(300|400|500|600|700)/.test(m[2]));
 add("fonts", faces.map((m) => m[2].replace(/url\(([^)]+)\)/, (_, u) => `url(${asset(u)})`)).join("\n"));
 
 const rulesToCss = (rules) => {
@@ -492,12 +494,6 @@ wpInline("head style").each((_, s) => {
   const id = wpInline(s).attr("id") ?? "";
   if (/img-auto-sizes|global-styles/.test(id)) add(id, clean(wpInline(s).text()));
 });
-for (const n of order) {
-  const post = n.match(/post-(\d+)/)?.[1];
-  if (post === "6") add("design tokens", clean(kitCss));
-  else if (!post) add(n.split("__").slice(-3).join("/"), clean(cssFile(n)));
-}
-add("widget defaults", rulesToCss(byMedia(sharedRules.filter((r) => used(r.sel)))));
 const group = (rules) => rules.reduce((out, r) => {
   const last = out[out.length - 1];
   if (last && last.at === r.at && last.decls === r.decls) last.sel += `,${r.sel}`;
@@ -505,7 +501,23 @@ const group = (rules) => rules.reduce((out, r) => {
   return out;
 }, []);
 const elementOf = (cls) => cls.match(/^s-([0-9a-f]+)/)[1];
-add("blocks", [...lookRules].map(([cls, rules]) => rulesToCss(group(byMedia(rules.filter((r) => used(r.sel.replaceAll("§", `elementor-element-${elementOf(cls)}`)))).map((r) => ({ ...r, sel: r.sel.replaceAll("§", cls) }))))).join("\n"));
+const looksOf = (test) => [...lookRules].filter(([cls]) => test(lookPost.get(cls))).map(([cls, rules]) => rulesToCss(group(byMedia(rules.filter((r) => used(r.sel.replaceAll("§", `elementor-element-${elementOf(cls)}`)))).map((r) => ({ ...r, sel: r.sel.replaceAll("§", cls) }))))).join("\n");
+// Emitted in the order the original loads them, because equal rules are settled
+// by order: page, widgets, header, footer, phone menu, then the site-wide kit.
+const PAGE = new Set(pages.map((p) => p.id));
+const SHARED = { 62: "header", 98: "footer", 1828: "phone menu" };
+let pageDone = false;
+for (const n of order) {
+  const post = n.match(/post-(\d+)/)?.[1];
+  if (post === "6") add("design tokens", clean(kitCss));
+  else if (SHARED[post]) add(SHARED[post], looksOf((p) => p === post));
+  else if (PAGE.has(post)) {
+    if (pageDone) continue;
+    pageDone = true;
+    add("widget defaults", rulesToCss(byMedia(sharedRules.filter((r) => used(r.sel)))));
+    add("page blocks", looksOf((p) => PAGE.has(p)));
+  } else add(n.split("__").slice(-3).join("/"), clean(cssFile(n)));
+}
 // The original leaves its last block open; close it the way a browser does at end of file.
 const custom = wpInline("style#wp-custom-css").text().replace(/\/\*[\s\S]*?\*\//g, "");
 const open = custom.split("{").length - custom.split("}").length;

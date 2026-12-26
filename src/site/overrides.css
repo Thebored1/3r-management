@@ -6,3 +6,6 @@
 @media (min-width: 768px) { .r3-site .r3-plain-page { max-width: 600px; } }
 @media (min-width: 992px) { .r3-site .r3-plain-page { max-width: 800px; } }
 @media (min-width: 1200px) { .r3-site .r3-plain-page { max-width: 1140px; } }
+
+/* Drawn map pin, sized like a character. */
+.r3-site img.r3-pin { display: inline !important; height: 1em !important; width: 1em !important; margin: 0 0.07em !important; vertical-align: -0.1em !important; }
