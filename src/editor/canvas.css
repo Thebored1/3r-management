@@ -7,11 +7,27 @@
    what they need without touching anything else.
    ============================================================ */
 
+@layer theme, base, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 /* The site's design. Every rule is scoped to .r3-site, which only the canvas has. */
 @import "../site/site.css";
 @import "../site/overrides.css";
+
+/* Without preflight, browsers draw their own button frames around our controls.
+   Clear them for the editor's panels and toolbar only. */
+@layer base {
+  .nb-canvas-root button,
+  .nb-toolbar button {
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+}
 
 /* Rendered rich text inside the canvas (mirrors globals.css). */
 .nb-rt :where(p) {

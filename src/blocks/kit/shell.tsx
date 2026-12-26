@@ -4,7 +4,7 @@
 // toolbar, and the hook a block uses to read and patch its own props.
 // No block depends on another through this file — only the reverse.
 
-import React, { useRef } from "react";
+import React from "react";
 import { useNode, useEditor, type Node, type NodeTree } from "@craftjs/core";
 import { GripVertical, Copy, Trash2, ChevronUp, ChevronDown } from "lucide-react";
 import { defaultStyle, type BlockStyle } from "../style";
@@ -53,29 +53,11 @@ function useDuplicate() {
 
 /* ---------------- selection chrome ---------------- */
 
-export function BlockShell({
-  children,
-  label,
-  as = "div",
-}: {
-  children: React.ReactNode;
-  label: string;
-  as?: "div" | "section";
-}) {
-  const {
-    connectors: { connect, drag },
-    id,
-    selected,
-    hovered,
-  } = useNode((node) => ({
-    selected: node.events.selected,
-    hovered: node.events.hovered,
-  }));
-  const { actions, query, isRoot } = useEditor((_, q) => ({
-    isRoot: q.node(id).get()?.data?.parent === null,
-  }));
+/** Drag handle, move, duplicate and delete for the selected block. */
+export function BlockToolbar({ label, className, style }: { label: string; className: string; style?: React.CSSProperties }) {
+  const { connectors: { drag }, id } = useNode();
+  const { actions, query } = useEditor();
   const duplicate = useDuplicate();
-  const ref = useRef<HTMLDivElement>(null);
 
   const parent = query.node(id).get()?.data?.parent;
   const siblings = parent ? query.node(parent).get().data.nodes : [];
@@ -87,13 +69,67 @@ export function BlockShell({
     actions.move(id, parent, target > index ? target + 1 : target);
   };
 
+  return (
+    <div
+      contentEditable={false}
+      className={`nb-toolbar ${className} flex items-center gap-0.5 rounded-lg bg-neutral-900 px-1 py-1 text-white shadow-lg`}
+      style={style}
+      onMouseDown={(e) => e.stopPropagation()}
+    >
+      <span
+        ref={(r) => {
+          if (r) drag(r);
+        }}
+        title="Drag to move"
+        className="flex h-6 cursor-grab items-center gap-1 rounded px-1.5 text-[11px] font-medium text-white/80 hover:bg-white/15 active:cursor-grabbing"
+      >
+        <GripVertical size={12} />
+        {label}
+      </span>
+      <span className="mx-0.5 h-4 w-px bg-white/20" />
+      <ChromeBtn title="Move up" onClick={() => moveTo(index - 1)}>
+        <ChevronUp size={13} />
+      </ChromeBtn>
+      <ChromeBtn title="Move down" onClick={() => moveTo(index + 1)}>
+        <ChevronDown size={13} />
+      </ChromeBtn>
+      <ChromeBtn title="Duplicate" onClick={() => duplicate(id)}>
+        <Copy size={12} />
+      </ChromeBtn>
+      <ChromeBtn title="Delete" onClick={() => actions.delete(id)}>
+        <Trash2 size={12} />
+      </ChromeBtn>
+    </div>
+  );
+}
+
+export function BlockShell({
+  children,
+  label,
+  as = "div",
+}: {
+  children: React.ReactNode;
+  label: string;
+  as?: "div" | "section";
+}) {
+  const {
+    connectors: { connect },
+    id,
+    selected,
+    hovered,
+  } = useNode((node) => ({
+    selected: node.events.selected,
+    hovered: node.events.hovered,
+  }));
+  const { isRoot } = useEditor((_, q) => ({
+    isRoot: q.node(id).get()?.data?.parent === null,
+  }));
   const Tag = as;
 
   return (
     <Tag
       ref={(r: HTMLDivElement | null) => {
         if (r) connect(r);
-        (ref as React.MutableRefObject<HTMLDivElement | null>).current = r;
       }}
       style={{
         position: "relative",
@@ -105,37 +141,7 @@ export function BlockShell({
         outlineOffset: -1,
       }}
     >
-      {selected && !isRoot && (
-        <div
-          contentEditable={false}
-          className="absolute -top-9 left-0 z-30 flex items-center gap-0.5 rounded-lg bg-neutral-900 px-1 py-1 text-white shadow-lg"
-          onMouseDown={(e) => e.stopPropagation()}
-        >
-          <span
-            ref={(r) => {
-              if (r) drag(r);
-            }}
-            title="Drag to move"
-            className="flex h-6 cursor-grab items-center gap-1 rounded px-1.5 text-[11px] font-medium text-white/80 hover:bg-white/15 active:cursor-grabbing"
-          >
-            <GripVertical size={12} />
-            {label}
-          </span>
-          <span className="mx-0.5 h-4 w-px bg-white/20" />
-          <ChromeBtn title="Move up" onClick={() => moveTo(index - 1)}>
-            <ChevronUp size={13} />
-          </ChromeBtn>
-          <ChromeBtn title="Move down" onClick={() => moveTo(index + 1)}>
-            <ChevronDown size={13} />
-          </ChromeBtn>
-          <ChromeBtn title="Duplicate" onClick={() => duplicate(id)}>
-            <Copy size={12} />
-          </ChromeBtn>
-          <ChromeBtn title="Delete" onClick={() => actions.delete(id)}>
-            <Trash2 size={12} />
-          </ChromeBtn>
-        </div>
-      )}
+      {selected && !isRoot && <BlockToolbar label={label} className="absolute -top-9 left-0 z-30" />}
       {children}
     </Tag>
   );

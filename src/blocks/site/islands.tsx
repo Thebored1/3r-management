@@ -225,11 +225,9 @@ export function ContactForm({ heading, submitLabel, successMessage, fields, prev
     const values = Object.fromEntries(fields.map((f) => [f.name, String(fd.get(f.name) ?? "")]));
     const found = Object.fromEntries(fields.map((f) => [f.name, check(f, values[f.name])]).filter(([, m]) => m));
     setErrors(found);
-    const first = fields.find((f) => found[f.name]);
-    if (first) {
+    if (Object.keys(found).length) {
       setStatus("invalid");
       setMessage("One or more fields have an error. Please check and try again.");
-      form.querySelector<HTMLElement>(`[name="${CSS.escape(first.name)}"]`)?.focus();
       return;
     }
     setStatus("submitting");

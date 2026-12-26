@@ -3,12 +3,13 @@
 // Editor side of the 3R blocks. Every block is wired the same way from its
 // schema: its fields become the settings panel, its text is typed on the page.
 
-import { useEffect, useRef, type ReactElement, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactElement, type ReactNode, type RefObject } from "react";
+import { createPortal } from "react-dom";
 import { Element, useNode } from "@craftjs/core";
 import { Box, Type, Heading1, SquareMenu, Image as ImageIcon, IdCard, MousePointerClick, Hash, List, BadgeCheck, Minus, UserRound, HelpCircle, PanelLeft, Milestone, History, MapPin, Mails } from "lucide-react";
 import { defaultsFor, type PropSpec } from "../manifest";
 import { ColumnDrop } from "../kit/containers";
-import { useBlockProps } from "../kit/shell";
+import { BlockToolbar, useBlockProps } from "../kit/shell";
 import { AltInput, altKeyFor, Group, ListControl, MediaControl, NumberSlider, Row, Segmented, TextInput } from "@/editor/controls";
 import { sanitizeHtml } from "@/lib/doc";
 import icons from "@/site/icons.json";
@@ -28,12 +29,32 @@ function Typed({ value, html, onChange }: { value: string; html?: boolean; onCha
   }, [value, html]);
   return (
     <span
-      ref={ref} contentEditable suppressContentEditableWarning spellCheck style={{ outline: "none", display: html ? "contents" : undefined, minWidth: 4 }}
+      ref={ref} contentEditable suppressContentEditableWarning spellCheck style={{ outline: "none", minWidth: 4, display: html && /<(p|h[1-6]|ul|ol|blockquote)\b/i.test(value) ? "block" : undefined }}
       onInput={(e) => onChange(html ? sanitizeHtml(e.currentTarget.innerHTML) : e.currentTarget.textContent ?? "")}
       onKeyDown={(e) => { if (e.key === "Enter" && !html) e.preventDefault(); e.stopPropagation(); }}
       onPaste={(e) => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain")); }}
     />
   );
+}
+
+/** The toolbar floats over the page, so it cannot shift the block's layout. */
+function FloatingToolbar({ target, label }: { target: RefObject<HTMLDivElement | null>; label: string }) {
+  const [at, setAt] = useState<{ left: number; top: number } | null>(null);
+  useEffect(() => {
+    let frame = 0;
+    const follow = () => {
+      const box = target.current?.getBoundingClientRect(), view = target.current?.closest("main")?.getBoundingClientRect();
+      if (box && view) {
+        const shown = box.bottom > view.top && box.top < view.bottom;
+        const next = shown ? { left: Math.round(Math.max(view.left, box.left)), top: Math.round(Math.max(view.top + 4, box.top - 36)) } : null;
+        setAt((old) => (old?.left === next?.left && old?.top === next?.top ? old : next));
+      }
+      frame = requestAnimationFrame(follow);
+    };
+    frame = requestAnimationFrame(follow);
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
+  return at && createPortal(<BlockToolbar label={label} className="fixed z-50" style={at} />, document.body);
 }
 
 const pretty = (key: string) => key.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
@@ -117,7 +138,7 @@ function makeBlock(type: string) {
   const View = SITE_VIEWS[type];
   const spec = SITE_SCHEMA[type];
   function SiteBlock({ children, ...props }: Props & { children?: ReactNode }) {
-    const { connectors: { connect, drag }, actions: { setProp }, selected, hovered, root } = useNode((n) => ({ selected: n.events.selected, hovered: n.events.hovered, root: !n.data.parent }));
+    const { connectors: { connect }, actions: { setProp }, selected, hovered, root } = useNode((n) => ({ selected: n.events.selected, hovered: n.events.hovered, root: !n.data.parent }));
     const el = useRef<HTMLDivElement | null>(null);
     useEffect(() => {
       if (el.current) el.current.style.outline = selected ? "2px solid #4f46e5" : hovered ? "1px solid rgb(79 70 229 / 0.4)" : "";
@@ -132,9 +153,12 @@ function makeBlock(type: string) {
     );
     const slots = Object.fromEntries((spec.slots?.(props) ?? []).map((s) => [s, <Element key={s} id={s} is={ColumnDrop} canvas />]));
     return (
-      <View {...props} slots={slots} edit={edit} attach={{ ref: (r: HTMLDivElement | null) => { el.current = r; if (r) { connect(r); if (!root) drag(r); } } }}>
-        {spec.canvas ? children ?? <div className="nb-empty-slot" /> : null}
-      </View>
+      <>
+        <View {...props} slots={slots} edit={edit} attach={{ ref: (r: HTMLDivElement | null) => { el.current = r; if (r) connect(r); } }}>
+          {spec.canvas ? children ?? <div className="nb-empty-slot" /> : null}
+        </View>
+        {selected && !root && <FloatingToolbar target={el} label={spec.displayName ?? type} />}
+      </>
     );
   }
   SiteBlock.craft = { displayName: spec.displayName ?? type, props: defaultsFor(type), related: { settings: settingsFor(type) } };

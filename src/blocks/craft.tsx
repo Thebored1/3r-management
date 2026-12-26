@@ -16,8 +16,7 @@ import { Element } from "@craftjs/core";
 import type { ReactNode, ReactElement } from "react";
 import {
   Type, Heading1, Image as ImageIcon, MousePointerClick, Columns as ColumnsIcon,
-  Square, Minus, MoveVertical, HelpCircle, Mails, Link2, ShoppingBag, ShoppingCart, CreditCard,
-  PackageSearch, Plus,
+  Square, Minus, MoveVertical, HelpCircle, Mails, Link2,
 } from "lucide-react";
 
 import { Section, Row, Card, ColumnDrop, Columns } from "./kit/containers";
@@ -88,9 +87,5 @@ export const BLOCK_LIST: BlockDef[] = [
   { name: "FAQ", icon: <HelpCircle size={15} />, make: () => <Faq /> },
   { name: "Form", icon: <Mails size={15} />, make: () => <Form /> },
   { name: "Links", icon: <Link2 size={15} />, make: () => <LinkList /> },
-  { name: "Products", icon: <ShoppingBag size={15} />, make: () => <ProductGrid /> },
-  { name: "Cart", icon: <ShoppingCart size={15} />, make: () => <CartSummary /> },
-  { name: "Checkout", icon: <CreditCard size={15} />, make: () => <CheckoutForm /> },
-  { name: "Product", icon: <PackageSearch size={15} />, make: () => <ProductDetail /> },
-  { name: "Add to cart", icon: <Plus size={15} />, make: () => <AddToCart /> },
+  // The shop blocks stay registered but are not offered: this site has no shop.
 ];

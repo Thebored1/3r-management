@@ -132,6 +132,26 @@ export function LayoutCanvas({ path }: { path?: string }) {
   );
 }
 
+/** Media queries follow the window, not the canvas, so a desktop layout would be
+ *  squeezed into the space between the panels. Lay it out at a desktop width and
+ *  scale the result down instead. */
+const DESIGN_WIDTH = 1300;
+
+function useFit(ref: React.RefObject<HTMLElement | null>): number {
+  const [zoom, setZoom] = useState(1);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const seen = new ResizeObserver(([entry]) => {
+      const desktop = window.matchMedia("(min-width: 1025px)").matches;
+      setZoom(desktop ? Math.min(1, Math.round((entry.contentRect.width / DESIGN_WIDTH) * 100) / 100) : 1);
+    });
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [ref]);
+  return zoom;
+}
+
 function CanvasBody({ initial }: { initial?: string }) {
   const { actions, canUndo, canRedo } = useEditor((_, q) => ({
     canUndo: q.history.canUndo(),
@@ -144,6 +164,7 @@ function CanvasBody({ initial }: { initial?: string }) {
   // Payload's leave-without-saving guard listens on document (capture) and
   // would otherwise see a canvas link click first.
   const canvasRef = useRef<HTMLElement | null>(null);
+  const zoom = useFit(canvasRef);
   useEffect(() => {
     const guard = (event: Event) => guardCanvasEvent(event, canvasRef.current);
     window.addEventListener("click", guard, true);
@@ -202,7 +223,7 @@ function CanvasBody({ initial }: { initial?: string }) {
             if (e.target === e.currentTarget) actions.selectNode();
           }}
         >
-          <div className="r3-site elementor-default elementor-kit-6 mx-auto bg-white shadow-sm ring-1 ring-black/5">
+          <div className="r3-site elementor-default elementor-kit-6 mx-auto bg-white shadow-sm ring-1 ring-black/5" style={{ zoom }}>
             <Frame data={initial}>
               <Element is={Section} canvas>
                 <Heading text="A new page" level={1} size={52} />

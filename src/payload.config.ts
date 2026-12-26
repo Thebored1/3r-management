@@ -23,7 +23,6 @@ import { Orders } from "./commerce/collections/Orders";
 import { Payments } from "./commerce/collections/Payments";
 import { ShippingRates } from "./commerce/collections/ShippingRates";
 import { TaxRates } from "./commerce/collections/TaxRates";
-import { commerceEndpoints } from "./commerce/endpoints";
 import { agentManifest } from "./lib/agent-manifest";
 import { extraSeoFields } from "./fields/seo";
 import { pageUrl } from "./lib/site-url";
@@ -149,14 +148,9 @@ export default buildConfig({
     Submissions,
     Redirects,
     Users,
-    // Commerce
-    Products,
-    ProductVariants,
-    Carts,
-    Orders,
-    Payments,
-    ShippingRates,
-    TaxRates,
+    // The starter's shop. This site does not sell online, so it is hidden and has
+    // no public endpoints; the tables stay so the schema matches the starter's.
+    ...[Products, ProductVariants, Carts, Orders, Payments, ShippingRates, TaxRates].map((c) => ({ ...c, admin: { ...c.admin, hidden: true } })),
   ],
   globals: [SiteSettings],
   endpoints: [
@@ -169,8 +163,6 @@ export default buildConfig({
     },
     // The one validated write path for every form on the site.
     submitForm,
-    // Commerce: cart, checkout, and the Stripe webhook.
-    ...commerceEndpoints,
   ],
   plugins: [
     ...(supabaseMedia
