@@ -30,8 +30,11 @@ const missing = new Set();
 
 /* ---------------- urls ---------------- */
 
+// A 4.4 MB PNG, replaced by a right-sized WebP of the same picture.
+const LIGHTER = { "Gemini_Generated_Image_ykm475ykm475ykm4-scaled.png": "/site/2026-08/Gemini_Generated_Image_ykm475ykm475ykm4.webp" };
 const asset = (u) => {
   if (!u) return "";
+  if (LIGHTER[path.basename(u)]) return LIGHTER[path.basename(u)];
   if (assets[u]) return assets[u];
   if (/wp-content\/uploads/.test(u)) missing.add(u);
   return u;
