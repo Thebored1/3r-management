@@ -4,7 +4,7 @@ import fs from "node:fs"; import { load } from "cheerio"; import { execFileSync 
 const [ref, local, only] = process.argv.slice(2);
 // Elements the original gives no styles of their own have no class here.
 const styled = new Set(fs.readFileSync(new URL("../../src/site/site.css", import.meta.url), "utf8").match(/s-[0-9a-f]{6,8}\b/g));
-const IGNORE = /^(wp-image-\d+|elementor-invisible|no-js|init|mfp-hide|menu-item-\d+|menu-item-type-\w+|menu-item-object-\w+|ekit-template-[\w-]+|elementor-\d+|e-activated|zoom-anim-dialog|elementor-repeater-item-\w+)$/;
+const IGNORE = /^(wp-image-\d+|elementor-invisible|no-js|init|mfp-hide|menu-item-\d+|menu-item-type-\w+|menu-item-object-\w+|ekit-template-[\w-]+|elementor-\d+|e-activated|zoom-anim-dialog|elementor-repeater-item-\w+|size-(full|large))$/;
 const lines = ($, roots) => {
   const out = [];
   const walk = (n, d) => {

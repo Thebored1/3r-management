@@ -1,6 +1,8 @@
 import type { Endpoint, PayloadRequest } from "payload";
 import { addDataAndFileToRequest } from "payload";
 import { FORM_HONEYPOT, sanitizeValue, validateSubmission } from "@/lib/forms";
+import { buildFormEmail, findField } from "@/lib/form-email";
+import { SITE_URL } from "@/lib/site-url";
 
 // ============================================================
 // POST /api/forms/submit
@@ -43,16 +45,12 @@ function clientIp(req: PayloadRequest): string {
 
 /** Notify a mailbox, best-effort: the submission is already saved, so a mail
  *  failure must not fail the request or the visitor loses their message. */
-async function notify(req: PayloadRequest, form: string, data: Record<string, string>): Promise<void> {
+async function notify(req: PayloadRequest, form: string, data: Record<string, string>, page: string): Promise<void> {
   const to = process.env.FORM_NOTIFY_TO || process.env.EMAIL_FROM;
   if (!to) return;
-  const lines = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join("\n");
   try {
-    await req.payload.sendEmail({
-      to,
-      subject: `New “${form}” submission`,
-      text: `A new submission from the ${form} form:\n\n${lines}\n`,
-    });
+    const email = buildFormEmail({ form, data, page, siteName: process.env.EMAIL_FROM_NAME || "3R Management", adminUrl: `${SITE_URL}/admin/collections/submissions` });
+    await req.payload.sendEmail({ to, ...email });
   } catch (cause) {
     req.payload.logger.error({ msg: "[forms] notification email failed", cause });
   }
@@ -84,6 +82,7 @@ export const submitForm: Endpoint = {
     }
 
     const { form, data } = result.value;
+    const page = sanitizeValue(body.page, 300);
     try {
       await req.payload.create({
         collection: "submissions",
@@ -93,7 +92,7 @@ export const submitForm: Endpoint = {
           data,
           name: findField(data, "name"),
           email: findField(data, "email"),
-          page: sanitizeValue(body.page, 300),
+          page,
         },
       });
     } catch (cause) {
@@ -104,13 +103,7 @@ export const submitForm: Endpoint = {
       );
     }
 
-    await notify(req, form, data);
+    await notify(req, form, data, page);
     return Response.json({ ok: true });
   },
 };
-
-/** Case-insensitive pluck for the columns lifted onto the submission row. */
-function findField(data: Record<string, string>, key: string): string {
-  const found = Object.keys(data).find((k) => k.toLowerCase() === key);
-  return found ? data[found] : "";
-}

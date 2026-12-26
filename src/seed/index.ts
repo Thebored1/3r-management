@@ -6,7 +6,7 @@ import { SITE_GLOBALS, SITE_PAGES } from "./site";
 // with. Two ways in:
 //
 //   npx payload run scripts/seed-example.ts   upserts it now (any database)
-//   SEED_ON_EMPTY=true                        Payload seeds it on start-up when
+//   (automatic, off with SEED_ON_EMPTY=false)  Payload seeds it on start-up when
 //                                             the database has no pages yet
 //                                             (onInit in payload.config.ts)
 //
@@ -56,12 +56,12 @@ export async function seedContent(payload: Payload, log: (msg: string) => void =
 }
 
 /**
- * First-start seed, behind SEED_ON_EMPTY=true: only when the database has no
+ * First-start seed, on unless SEED_ON_EMPTY=false: only when the database has no
  * pages at all. Two cold starts racing both see zero and both create; the
  * slug is unique, so the loser's create fails and is logged, not fatal.
  */
 export async function seedIfEmpty(payload: Payload) {
-  if (process.env.SEED_ON_EMPTY !== "true") return;
+  if (process.env.SEED_ON_EMPTY === "false" || process.env.NODE_ENV === "test") return;
   try {
     const { totalDocs } = await payload.count({ collection: "pages" });
     if (totalDocs > 0) return;

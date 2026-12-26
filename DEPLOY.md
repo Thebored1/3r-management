@@ -1,0 +1,61 @@
+# Putting the 3R Management site live
+
+The site runs on Vercel, with its content and uploads in Supabase and its emails sent by Resend.
+Nothing here needs a terminal.
+
+## 1. Supabase
+
+1. Create a new project. Mumbai (`ap-south-1`) is closest to your visitors.
+2. Open **SQL Editor → New query**, paste all of `supabase/setup.sql`, and press **Run**. It creates
+   every table, locks them down, and adds the `media` storage bucket. Run it once.
+3. Collect these values:
+   - **Connect → Transaction pooler** (port 6543): the connection string. Replace the password
+     placeholder, writing special characters in encoded form (`@` becomes `%40`).
+   - **Settings → API**: the project URL and the `service_role` key.
+
+## 2. Resend
+
+1. Add and verify the domain you will send from (Resend lists the DNS records to add).
+2. Create an API key with sending access.
+
+## 3. Vercel
+
+1. **Add New → Project**, and import the GitHub repository. Keep the detected settings.
+2. Add these environment variables, then deploy.
+
+| Variable | Value |
+| --- | --- |
+| `PAYLOAD_SECRET` | A long random string from a password generator. Not the local one. |
+| `DATABASE_URI` | The Supabase transaction pooler string |
+| `NEXT_PUBLIC_SITE_URL` | The address of the site, e.g. `https://www.3rmanagement.in`. Use the `vercel.app` address until the domain is connected. |
+| `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | The `service_role` key. Keep it secret. |
+| `SUPABASE_MEDIA_BUCKET` | `media` |
+| `SMTP_HOST` | `smtp.resend.com` |
+| `SMTP_PORT` | `465` |
+| `SMTP_USER` | `resend` |
+| `SMTP_PASS` | The Resend API key |
+| `EMAIL_FROM` | An address on the domain you verified, e.g. `website@3rmanagement.in` |
+| `EMAIL_FROM_NAME` | `3R Management` |
+| `FORM_NOTIFY_TO` | Where enquiries should arrive |
+
+The first visit fills the empty database with all 15 pages, so it can take a few seconds.
+
+## 4. Straight after the first deploy
+
+1. Open `/admin` and **create the first user immediately**. Until one exists, anyone can.
+2. Send yourself a test enquiry from the Contact page. It should arrive by email and appear in the
+   admin under **Submissions**.
+
+## 5. Your domain
+
+Add the domain in Vercel and follow its DNS instructions. Then set `NEXT_PUBLIC_SITE_URL` to it and
+redeploy, so search engines and shared links use the right address. Old addresses ending in `/`
+redirect to the new ones by themselves.
+
+## Editing the site
+
+- **Pages:** `/admin → Pages`. Click any text to type, or select a block to change its images, links
+  and icon. Every save is kept under **Versions**.
+- **Menu, header button and footer links:** `/admin → Site Settings`.
+- **Enquiries:** `/admin → Submissions`.

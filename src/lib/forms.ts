@@ -121,8 +121,8 @@ export function validateSubmission(input: { form?: unknown; fields?: unknown }):
   return { ok: true, value: { form, data } };
 }
 
-/** Case-insensitive lookup, so an "Email" field is validated like "email". */
+/** Lookup by meaning: "Email" and "your-email" are both validated as "email". */
 function findValue(data: Record<string, string>, key: string): string | undefined {
-  const found = Object.keys(data).find((k) => k.toLowerCase() === key);
+  const found = Object.keys(data).find((k) => k.toLowerCase().replace(/^your[-_\s]+/, "") === key);
   return found ? data[found] : undefined;
 }

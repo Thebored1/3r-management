@@ -4,7 +4,26 @@ import pages from "./pages.json";
 // The 3R Management site: page trees converted from the original
 // (tools/visual/convert.mjs) plus the Site Settings.
 
-export const SITE_PAGES = pages as unknown as SeedPage[];
+// The original site has no search descriptions; these restate its own copy.
+const DESCRIPTIONS: Record<string, string> = {
+  "home": "3R designs, builds, and operates end-to-end solid waste management systems across India, from daily collection to scientific landfills.",
+  "about-us": "3R Management was founded on the belief that waste management is a sustainability opportunity. Meet the team and follow our journey since 2014.",
+  "agricultural-waste-feedstock-supply": "How agricultural residues are collected, stored and prepared as dependable feedstock for renewable-energy and waste-processing projects.",
+  "bio-cng-plant-solutions-in-india": "Bio-CNG and compressed biogas plant solutions in India: feedstock planning, anaerobic digestion, gas upgrading, digestate and safety.",
+  "contact-us": "Talk to 3R Management about an integrated waste management mandate, an investment or a partnership. Call, email or send us a message.",
+  "digital-platform": "Ecosmartly is the unified command and analytics platform behind every 3R project: collection, processing, user fees and sanitation in real time.",
+  "integrated-waste-management-solutions": "A coordinated system linking waste segregation, collection, transport, processing, recovery and the responsible handling of residual waste.",
+  "material-recovery-facility-solutions": "Material Recovery Facilities that receive and sort paper, cardboard, plastics and metals from suitable waste streams for recycling.",
+  "organic-waste-composting-solutions": "Composting systems for food scraps, garden waste and other biodegradable materials, from segregation through processing.",
+  "projects": "3R's waste management projects across India: Silvassa, Amritsar, Leh, Kargil, Delhi and the President's Estate.",
+  "scientific-landfill-management": "Engineered landfills for residual waste: site selection, liners, leachate and gas management, monitoring and closure.",
+  "solutions": "Integrated waste management and standalone solutions: collection, Bio-CNG, material recovery, landfills, feedstock and wastewater.",
+  "urban-sanitation": "Smart sanitation for Indian cities: utility pods with real-time monitoring and predictive maintenance, powered by the Loop platform.",
+  "waste-collection-and-transportation-solutions": "Dependable waste collection and transportation: planned routes, suitable vehicles and safe movement of waste to the right destination.",
+  "wastewater-management-solutions": "Collection, treatment and safe discharge or reuse of wastewater to protect public health and the environment."
+};
+
+export const SITE_PAGES = (pages as unknown as SeedPage[]).map((p) => ({ ...p, description: DESCRIPTIONS[p.slug] ?? p.description }));
 
 const link = (label: string, href: string) => ({ label, href });
 

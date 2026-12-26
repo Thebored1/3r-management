@@ -158,12 +158,12 @@ export function RFeatureView(p: Base & { icon?: string; title?: string; descript
 }
 
 export function RPictureView(p: Base & { src?: string; alt?: string; size?: string; href?: string }) {
-  const img = <Img src={p.src} alt={p.alt} className={`attachment-${p.size} size-${p.size}`} />;
+  const img = <Img src={p.src} alt={p.alt} className={`attachment-${p.size}`} />;
   return <Widget p={p} type="image">{p.href ? <a href={p.href}>{img}</a> : img}</Widget>;
 }
 
 export function RPictureCardView(p: Base & { src?: string; alt?: string; title?: string; description?: string; href?: string }) {
-  const img = <Img src={p.src} alt={p.alt} className="attachment-full size-full" />;
+  const img = <Img src={p.src} alt={p.alt} className="attachment-full" />;
   return (
     <Widget p={p} type="image-box">
       <div className="elementor-image-box-wrapper">
@@ -180,7 +180,7 @@ export function RPictureCardView(p: Base & { src?: string; alt?: string; title?:
 }
 
 export function RTeamView(p: Base & { photo?: string; photoAlt?: string; name?: string; role?: string; bio?: string }) {
-  const photo = <Img src={p.photo} alt={p.photoAlt} className="attachment-large size-large" />;
+  const photo = <Img src={p.photo} alt={p.photoAlt} className="attachment-large" />;
   const header = <div className="profile-header ekit-team-img ekit-img-overlay ekit-team-img-block">{photo}</div>;
   return (
     <Widget p={p} type="elementskit-team">

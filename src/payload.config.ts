@@ -67,7 +67,7 @@ function payloadSecret(): string {
 function emailAdapter() {
   const host = process.env.SMTP_HOST;
   const defaultFromAddress = process.env.EMAIL_FROM || "no-reply@example.com";
-  const defaultFromName = process.env.EMAIL_FROM_NAME || "nextblocks";
+  const defaultFromName = process.env.EMAIL_FROM_NAME || "3R Management";
 
   if (!host) {
     if (process.env.NODE_ENV === "production") {
@@ -205,7 +205,7 @@ export default buildConfig({
   ],
   secret: payloadSecret(),
   db,
-  // SEED_ON_EMPTY=true: fill an empty database with src/seed on first start.
+  // Unless SEED_ON_EMPTY=false: fill an empty database with src/seed on first start.
   onInit: seedIfEmpty,
   email: emailAdapter(),
   sharp,

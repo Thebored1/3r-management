@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import chrome from "./chrome.json";
 import { SITE_VIEWS, SvgIcon } from "@/blocks/site/views";
 import { NavToggle, OffCanvasPanel } from "@/blocks/site/islands";
@@ -46,7 +46,8 @@ const CHROME_VIEWS: Record<string, (p: never) => ReactNode> = {
   SocialLinks: (p: { items: (LinkItem & { key: string; cls: string; icon: string })[] } & Record<string, unknown>) => (
     <div className={widget(p, "elementskit-social-media")}><div className="elementor-widget-container">
       <div className="ekit-wid-con"><ul className="ekit_social_media">
-        {p.items.map((i) => <li key={i.key} className={`elementor-repeater-item-${i.key}`}><a href={i.href} aria-label={i.label} className={i.cls}><SvgIcon name={i.icon} /></a></li>)}
+        {/* The spaces matter: the icons sit inline, as on the original. */}
+        {p.items.map((i) => <Fragment key={i.key}><li className={`elementor-repeater-item-${i.key}`}><a href={i.href} aria-label={i.label} className={i.cls}><SvgIcon name={i.icon} /></a></li>{" "}</Fragment>)}
       </ul></div>
     </div></div>
   ),

@@ -1,12 +1,8 @@
 {
-  "name": "nextblocks",
+  "name": "3r-management-site",
   "version": "0.1.0",
-  "description": "A Next.js and Payload starter with an on-canvas block editor: editors click text on the real page and type, agents drive the same documents over HTTP.",
+  "description": "The 3R Management website: Next.js and Payload with on-canvas editing, built on nextblocks.",
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Thebored1/nextblocks.git"
-  },
   "keywords": [
     "nextjs",
     "payload",
