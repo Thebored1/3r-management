@@ -70,6 +70,7 @@ export function analyticsCsp(config: AnalyticsConfig): AnalyticsCsp {
         connect: [
           "https://www.google-analytics.com",
           "https://*.google-analytics.com",
+          "https://analytics.google.com",
           "https://*.analytics.google.com",
           "https://www.googletagmanager.com",
         ],
@@ -82,8 +83,16 @@ export function analyticsCsp(config: AnalyticsConfig): AnalyticsCsp {
           "https://www.googletagmanager.com",
           "https://www.google-analytics.com",
           "https://*.google-analytics.com",
+          // A GA4 tag inside the container beacons here too; the wildcard
+          // does not match the bare host.
+          "https://analytics.google.com",
+          "https://*.analytics.google.com",
         ],
-        img: ["https://www.googletagmanager.com", "https://www.google-analytics.com"],
+        img: [
+          "https://www.googletagmanager.com",
+          "https://www.google-analytics.com",
+          "https://*.google-analytics.com",
+        ],
       };
     case "plausible":
       return {
