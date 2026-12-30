@@ -71,9 +71,18 @@ function assertSiteUrl(phase: string): void {
   );
 }
 
+/** Addresses the original WordPress site forwarded and visitors still used. */
+const oldAddresses = [
+  { source: "/integrated-waste-management", destination: "/integrated-waste-management-solutions", permanent: true },
+  { source: "/bio-cng-plant", destination: "/bio-cng-plant-solutions-in-india", permanent: true },
+];
+
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: imageHosts.map((hostname) => ({ protocol: "https" as const, hostname })),
+  },
+  async redirects() {
+    return oldAddresses;
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

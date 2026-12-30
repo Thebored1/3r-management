@@ -23,7 +23,28 @@ const DESCRIPTIONS: Record<string, string> = {
   "wastewater-management-solutions": "Collection, treatment and safe discharge or reuse of wastewater to protect public health and the environment."
 };
 
-export const SITE_PAGES = (pages as unknown as SeedPage[]).map((p) => ({ ...p, description: DESCRIPTIONS[p.slug] ?? p.description }));
+// The search titles the original carried until 19 December 2026, when it lost
+// them and fell back to WordPress defaults (which is what pages.json captured).
+// Recovered from its Analytics page report.
+const TITLES: Record<string, string> = {
+  "home": "3R Management | Integrated Waste Management Company in India",
+  "about-us": "About 3R Management | India's Integrated Waste Management Leader",
+  "agricultural-waste-feedstock-supply": "Agricultural Waste Feedstock Supply in India | 3R Management",
+  "bio-cng-plant-solutions-in-india": "Bio CNG Plant Solutions in India | 3R Management",
+  "contact-us": "Contact 3R Management | Get In Touch",
+  "digital-platform": "Ecosmartly – Waste Management Digital Platform | 3R",
+  "integrated-waste-management-solutions": "Integrated Waste Management Company in India | 3R Management",
+  "material-recovery-facility-solutions": "Material Recovery Facility Solutions in India | 3R Management",
+  "organic-waste-composting-solutions": "Organic Waste Composting Solutions in India | 3R Management",
+  "projects": "Waste Management Case Studies: Amritsar, Silvassa, Leh & Kargil | 3R Management",
+  "scientific-landfill-management": "Scientific Landfill Management Solutions in India | 3R Management",
+  "solutions": "Waste Management Solutions – Collection to Landfill | 3R",
+  "urban-sanitation": "Smart Sanitation Solutions for Cities | 3R Management",
+  "waste-collection-and-transportation-solutions": "Waste Collection and Transportation Services in India | 3R Management",
+  "wastewater-management-solutions": "Wastewater Management Solutions in India | 3R Management",
+};
+
+export const SITE_PAGES = (pages as unknown as SeedPage[]).map((p) => ({ ...p, metaTitle: TITLES[p.slug] ?? p.metaTitle, description: DESCRIPTIONS[p.slug] ?? p.description }));
 
 const link = (label: string, href: string) => ({ label, href });
 

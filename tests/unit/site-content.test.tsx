@@ -50,4 +50,10 @@ describe("seeded pages", () => {
   it("every page has a search description of a displayable length", () => {
     for (const p of SITE_PAGES) expect(p.description?.length, p.slug).toSatisfy((n: number) => n >= 70 && n <= 160);
   });
+
+  it("every page has its own search title, not the captured WordPress default", () => {
+    const titles = SITE_PAGES.map((p) => p.metaTitle ?? "");
+    expect(new Set(titles).size).toBe(SITE_PAGES.length);
+    for (const t of titles) expect(t).toMatch(/\| (3R|3R Management|Get In Touch|Integrated Waste Management Company in India|India's Integrated Waste Management Leader)$/);
+  });
 });
